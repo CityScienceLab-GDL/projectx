@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ciudad UDG — Gemelo Digital de Movilidad | CityScope · Circuito Leobus</title>
+  <title>Ciudad UDG · Circuito Leobus</title>
 
-  <!-- Tailwind CSS & Tipografías (Inter + JetBrains Mono) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet & Leaflet.heat -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
@@ -24,11 +22,6 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            void: '#070b14',
-            panel: '#0f172a',
-            card: '#161f33',
           }
         }
       }
@@ -36,88 +29,68 @@
   </script>
 
   <style>
-    body {
-      background-color: #070b14;
-      color: #f1f5f9;
-      font-family: 'Inter', sans-serif;
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070b14; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    body { background-color: #040507; color: #f4f4f6; font-family: 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #040507; }
+    ::-webkit-scrollbar-thumb { background: #222630; border-radius: 9999px; }
 
     input[type="range"] {
       -webkit-appearance: none;
-      background: #1e293b;
-      height: 7px;
+      background: #1c2029;
+      height: 6px;
       border-radius: 9999px;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #06b6d4;
       cursor: pointer;
-      border: 2px solid #070b14;
-      box-shadow: 0 0 12px rgba(6, 182, 212, 0.85);
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      border: 2px solid #040507;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.85);
     }
 
-    /* Leaflet Dark/HUD integration */
     #map { width: 100%; height: 100%; z-index: 1; }
-    .osm-dark-tiles {
-      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
-    }
-    .leaflet-container { background: #050811 !important; font-family: 'Inter', sans-serif; }
-    .leaflet-control-attribution {
-      background: rgba(7, 11, 20, 0.78) !important;
-      color: #64748b !important;
-      font-size: 10px !important;
-    }
+    .osm-dark-tiles { filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(98%) saturate(45%); }
+    .leaflet-container { background: #030406 !important; font-family: 'Inter', sans-serif; }
+    .leaflet-control-attribution { background: rgba(4, 5, 7, 0.82) !important; color: #71717a !important; font-size: 9px !important; }
     .leaflet-control-attribution a { color: #38bdf8 !important; }
     .leaflet-tooltip.poly-label {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #f8fafc;
+      background: rgba(10, 12, 16, 0.9);
+      border: 1px solid rgba(161, 161, 170, 0.22);
+      color: #f4f4f5;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
     }
     .leaflet-tooltip.poly-label::before { display: none; }
 
-    /* Custom Markers on Real Map */
     .stop-pin {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #0284c7;
-      border: 2.5px solid #ffffff;
+      border: 2px solid #ffffff;
       color: #ffffff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 14px rgba(6, 182, 212, 0.85);
-      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.85);
       cursor: pointer;
     }
-    .stop-pin:hover { transform: scale(1.15); }
     .stop-pin.selected {
       background: #facc15;
-      color: #0f172a;
-      transform: scale(1.25);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.95);
+      color: #090a0d;
+      transform: scale(1.2);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.95);
     }
     .bus-badge {
       display: inline-flex;
@@ -132,11 +105,10 @@
       padding: 1px 5px;
       border-radius: 4px;
       white-space: nowrap;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
     }
     .bus-badge span { color: #7dd3fc; font-weight: 600; }
 
-    /* Perspective 3D tilt mode on map wrapper */
     #map-perspective-container {
       width: 100%;
       height: 100%;
@@ -148,483 +120,368 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b14] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+<body class="min-h-screen flex flex-col bg-[#040507] text-zinc-100 selection:bg-cyan-500/30 overflow-x-hidden">
 
-  <!-- ===================================================================== -->
-  <!-- TOP HEADER: CITY SCIENCE / CIUDAD UDG EXECUTIVE BAR                   -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-[1300] border-b border-slate-800/90 bg-[#0b0f19]/95 backdrop-blur-md px-4 sm:px-6 py-2.5">
-    <div class="max-w-[1920px] mx-auto flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
-      <!-- Brand & Title -->
-      <div class="flex items-start sm:items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-500/40 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-950/40">
-          <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
-              CIUDAD UDG <span class="text-cyan-400 font-semibold">· GEMELO DIGITAL DE MOVILIDAD</span>
-            </h1>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>CITYSCOPE TÁCTIL · CALIBRADO GAMA ABM</span>
-            </span>
+  <!-- HEADER NEGRO CARBÓN CON LOGOTIPO -->
+  <header class="sticky top-0 z-[1300] border-b border-[#1c1f26] bg-[#08090c]/95 backdrop-blur-md px-4 py-2">
+    <div class="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="#" class="flex items-center shrink-0 group" title="Ciencia de la Ciudad Guadalajara">
+          <img
+            src="logo.png"
+            alt="Ciencia de la Ciudad Guadalajara"
+            class="h-7 sm:h-8 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity select-none"
+            onerror="this.parentElement.style.display='none'; document.getElementById('header-brand-divider').style.display='none';"
+          />
+        </a>
+
+        <div id="header-brand-divider" class="hidden sm:block h-6 w-px bg-[#222630]"></div>
+
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/35 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Proyecto 1: Circuito Leobus + Andador Peatonal <span class="text-slate-600 hidden sm:inline">|</span>
-            <span class="text-slate-300 font-medium">Polígono Belenes – CCU – CUCEA – L3 Mercado del Mar (6.65 km · WGS84)</span>
-          </p>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+            CIUDAD UDG <span class="text-cyan-400 font-semibold">· CIRCUITO LEOBUS</span>
+          </h1>
+          <span class="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>GAMA ABM
+          </span>
         </div>
       </div>
 
-      <!-- Right Actions: Base Map Switcher, Clock, User Counter & Findings -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Base Map Tiles Selector -->
-        <div class="inline-flex rounded-xl bg-slate-900/95 border border-slate-800 p-1 text-xs font-semibold">
-          <button type="button" id="btn-map-dark" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition cursor-pointer">Oscuro</button>
-          <button type="button" id="btn-map-sat" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition cursor-pointer">Satélite</button>
-          <button type="button" id="btn-map-street" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition cursor-pointer">Calles OSM</button>
-          <button type="button" id="btn-map-grid" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition cursor-pointer" title="Modo sin internet">Esquemático</button>
+        <div class="inline-flex rounded-lg bg-[#0e1015] border border-[#1f232c] p-0.5 text-[11px] font-semibold">
+          <button type="button" id="btn-map-dark" class="px-2 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 cursor-pointer">Oscuro</button>
+          <button type="button" id="btn-map-sat" class="px-2 py-1 rounded-md text-zinc-400 hover:text-white border border-transparent cursor-pointer">Satélite</button>
+          <button type="button" id="btn-map-street" class="px-2 py-1 rounded-md text-zinc-400 hover:text-white border border-transparent cursor-pointer">Calles</button>
+          <button type="button" id="btn-map-grid" class="px-2 py-1 rounded-md text-zinc-400 hover:text-white border border-transparent cursor-pointer">Grid</button>
         </div>
 
-        <!-- Live Peak Clock & Completed Users -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono">
-          <span class="text-slate-400">PICO:</span>
-          <span id="sim-clock" class="text-cyan-300 font-bold text-sm">07:00:00</span>
-          <span class="text-slate-600">|</span>
-          <span class="text-slate-400">USUARIOS:</span>
-          <span id="sim-completed" class="text-white font-bold">0</span>
-          <span class="text-slate-500">/ <span id="lbl-demand-top">4,500</span></span>
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0e1015] border border-[#1f232c] text-[11px] font-mono">
+          <span id="sim-clock" class="text-cyan-300 font-bold">07:00:00</span>
+          <span class="text-zinc-600">·</span>
+          <span><strong id="sim-completed" class="text-white">0</strong><span class="text-zinc-500">/<span id="lbl-demand-top">4,500</span> pax</span></span>
         </div>
 
-        <!-- GAMA Data Importer & Executive Report Exporter -->
         <input type="file" id="input-gama-file" accept=".csv,.json" class="hidden" />
-        <button id="btn-import-gama" type="button" title="Actualizar calibración subiendo un archivo .csv o .json de GAMA" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-500/40 transition cursor-pointer">
-          <span>↑ GAMA</span>
-        </button>
-
-        <button id="btn-export-report" type="button" title="Descargar Ficha Técnica y Serie Temporal CSV" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-500/40 transition cursor-pointer">
-          <span>↓ CSV</span>
-        </button>
-
-        <button id="btn-open-findings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/40 transition cursor-pointer">
-          <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>Hallazgos</span>
-        </button>
+        <button id="btn-import-gama" type="button" title="Actualizar calibración con .csv o .json" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-500/35 cursor-pointer">↑ GAMA</button>
+        <button id="btn-export-report" type="button" title="Descargar reporte CSV" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-500/35 cursor-pointer">↓ CSV</button>
+        <button id="btn-open-findings" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/35 cursor-pointer">Hallazgos</button>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN WORKSPACE: 3-COLUMN RESPONSIVE GRID                              -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-[1920px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+  <!-- WORKSPACE 3 COLUMNAS -->
+  <main class="flex-1 max-w-[1920px] w-full mx-auto p-3 grid grid-cols-1 xl:grid-cols-12 gap-3">
 
-    <!-- =================================================================== -->
-    <!-- COLUMN 1 (LEFT): SCENARIO SELECTOR & TOUCH CONTROLS (3 cols)        -->
-    <!-- =================================================================== -->
-    <section class="xl:col-span-3 flex flex-col gap-3.5">
-      <!-- 1. Scenario Selector Card -->
-      <div class="rounded-2xl bg-[#111827]/95 border border-slate-800/90 p-3.5 shadow-xl">
-        <div class="flex items-center justify-between mb-2.5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Escenarios de Decisión</h2>
-          <span class="text-[11px] font-mono text-slate-500">Teclas [1] [2] [3]</span>
+    <!-- COLUMNA IZQUIERDA: ESCENARIOS & CONTROLES -->
+    <section class="xl:col-span-3 flex flex-col gap-3">
+      <div class="rounded-2xl bg-[#0a0c10] border border-[#1b1e26] p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Escenarios</h2>
+          <span class="text-[10px] font-mono text-zinc-500">[1] [2] [3]</span>
         </div>
 
         <div class="flex flex-col gap-2" id="scenario-buttons">
-          <!-- Scenario 1 -->
-          <button type="button" data-scenario="1" class="scenario-btn text-left p-3 rounded-xl border transition cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700">
+          <button type="button" data-scenario="1" class="scenario-btn text-left p-2.5 rounded-xl border transition cursor-pointer bg-[#101319] border-[#1f232d] hover:border-zinc-700">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-slate-400">ESCENARIO 1 · [1]</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-800 text-slate-300">LÍNEA BASE</span>
+              <span class="text-xs font-bold text-white">1 · Base Actual</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#191d26] text-zinc-300">0 UDS</span>
             </div>
-            <div class="text-sm font-bold text-white mt-0.5">Base Actual (Sin Leobus)</div>
-            <p id="sc1-card-desc" class="text-[11.5px] text-slate-400 mt-1 leading-snug">
-              Caminata directa y tráfico mixto en corredor central. <span class="text-slate-300 font-mono">19.6 min</span> puerta-puerta · <span class="text-rose-400 font-mono">4,461</span> conflictos.
-            </p>
+            <p id="sc1-card-desc" class="text-[11px] font-mono text-zinc-400 mt-1">19.6 min · 4,461 conflictos</p>
           </button>
 
-          <!-- Scenario 2A -->
-          <button type="button" data-scenario="2A" class="scenario-btn text-left p-3 rounded-xl border transition cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700">
+          <button type="button" data-scenario="2A" class="scenario-btn text-left p-2.5 rounded-xl border transition cursor-pointer bg-[#101319] border-[#1f232d] hover:border-zinc-700">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-amber-400">ESCENARIO 2A · [2]</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-amber-950/70 text-amber-300 border border-amber-500/30">6 UNIDADES</span>
+              <span class="text-xs font-bold text-white">2A · Flota Subdimensionada</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-950/60 text-amber-300 border border-amber-500/30">6 UDS</span>
             </div>
-            <div class="text-sm font-bold text-white mt-0.5">Flota Subdimensionada (Paradoja)</div>
-            <p id="sc2a-card-desc" class="text-[11.5px] text-slate-400 mt-1 leading-snug">
-              Frecuencia insuficiente penaliza espera (<span class="text-amber-300 font-mono">21.7 min</span> total; <span class="text-slate-300 font-mono">1,323 pax</span> abordados).
-            </p>
+            <p id="sc2a-card-desc" class="text-[11px] font-mono text-zinc-400 mt-1">21.7 min (paradoja) · 1,323 pax</p>
           </button>
 
-          <!-- Scenario 2B -->
-          <button type="button" data-scenario="2B" class="scenario-btn text-left p-3 rounded-xl border transition cursor-pointer bg-cyan-950/35 border-cyan-500/70 shadow-lg shadow-cyan-950/30">
+          <button type="button" data-scenario="2B" class="scenario-btn text-left p-2.5 rounded-xl border transition cursor-pointer bg-[#0b181d] border-cyan-500/65">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-cyan-400">ESCENARIO 2B · [3]</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">OPTIMIZADO</span>
+              <span class="text-xs font-bold text-white">2B · Leobus + Andador</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-950/70 text-emerald-300 border border-emerald-500/30">12 UDS</span>
             </div>
-            <div class="text-sm font-bold text-white mt-0.5">Circuito Leobus + Andador (12 uds.)</div>
-            <p id="sc2b-card-desc" class="text-[11.5px] text-slate-300 mt-1 leading-snug">
-              Par vial bidireccional (headway ~2.9 min) + andador peatonal: <span class="text-emerald-400 font-mono">-54.7%</span> conflictos y <span class="text-cyan-300 font-mono">2,076 pax</span>.
-            </p>
+            <p id="sc2b-card-desc" class="text-[11px] font-mono text-cyan-300 mt-1">18.4 min · -54.7% conflictos · 2,076 pax</p>
           </button>
         </div>
       </div>
 
-      <!-- 2. Interactive Parametric Simulator -->
-      <div class="rounded-2xl bg-[#111827]/95 border border-slate-800/90 p-3.5 shadow-xl flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Simulador Paramétrico Táctil</h2>
-          <button id="btn-reset-params" type="button" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 underline cursor-pointer">Restaurar</button>
-        </div>
-
-        <!-- Slider: Fleet Units -->
-        <div>
-          <div class="flex justify-between items-center text-xs mb-1.5">
-            <label for="slider-units" class="font-medium text-slate-300">Unidades Leobus (Flota)</label>
-            <span class="font-mono font-bold text-cyan-300"><span id="val-units">12</span> uds · <span id="val-headway" class="text-slate-400 font-normal">~2.9 min</span></span>
+      <!-- Simulador Paramétrico -->
+      <div class="rounded-2xl bg-[#0a0c10] border border-[#1b1e26] p-3.5 flex flex-col gap-3 flex-1 justify-between">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Parámetros</h2>
+            <button id="btn-reset-params" type="button" class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 cursor-pointer">Restaurar</button>
           </div>
-          <input id="slider-units" type="range" min="2" max="18" step="1" value="12" class="w-full" />
-          <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
-            <span>2 uds (17.5m)</span>
-            <span>6 uds (5.8m)</span>
-            <span>12 uds (2.9m)</span>
-            <span>18 uds</span>
-          </div>
-        </div>
 
-        <!-- Slider: Peak Demand -->
-        <div>
-          <div class="flex justify-between items-center text-xs mb-1.5">
-            <label for="slider-demand" class="font-medium text-slate-300">Demanda Pico Matutina</label>
-            <span id="val-demand" class="font-mono font-bold text-cyan-300">4,500 pax</span>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-zinc-300">Unidades</span>
+              <span class="font-mono font-bold text-cyan-300"><span id="val-units">12</span> uds · <span id="val-headway" class="text-zinc-400 font-normal">~2.9 min</span></span>
+            </div>
+            <input id="slider-units" type="range" min="2" max="18" step="1" value="12" class="w-full" />
           </div>
-          <input id="slider-demand" type="range" min="1500" max="8000" step="500" value="4500" class="w-full" />
-        </div>
 
-        <!-- Slider: Car Substitution Rate -->
-        <div>
-          <div class="flex justify-between items-center text-xs mb-1.5">
-            <label for="slider-sub" class="font-medium text-slate-300">Tasa Sustitución Auto/Taxi</label>
-            <span id="val-sub" class="font-mono font-bold text-cyan-300">45%</span>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-zinc-300">Demanda Pico</span>
+              <span id="val-demand" class="font-mono font-bold text-cyan-300">4,500 pax</span>
+            </div>
+            <input id="slider-demand" type="range" min="1500" max="8000" step="500" value="4500" class="w-full" />
           </div>
-          <input id="slider-sub" type="range" min="10" max="80" step="5" value="45" class="w-full" />
-        </div>
 
-        <!-- Toggle: Fleet Propulsion -->
-        <div>
-          <span class="block text-xs font-medium text-slate-300 mb-1.5">Propulsión de Flota (Balance Neto CO₂e)</span>
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800">
-            <button id="btn-prop-electric" type="button" class="py-2 px-2 rounded-lg text-xs font-semibold transition bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer">
-              100% Eléctrica
-              <span class="block text-[10px] font-mono text-emerald-400/80">0.00 kg CO₂/km</span>
-            </button>
-            <button id="btn-prop-diesel" type="button" class="py-2 px-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer">
-              Diésel / GNC VI
-              <span class="block text-[10px] font-mono text-slate-500">0.82 kg CO₂/km</span>
-            </button>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-zinc-300">Sustitución Auto</span>
+              <span id="val-sub" class="font-mono font-bold text-cyan-300">45%</span>
+            </div>
+            <input id="slider-sub" type="range" min="10" max="80" step="5" value="45" class="w-full" />
+          </div>
+
+          <div>
+            <span class="block text-xs text-zinc-300 mb-1">Flota</span>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#06070a] border border-[#1b1e26]">
+              <button id="btn-prop-electric" type="button" class="py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer">Eléctrica</button>
+              <button id="btn-prop-diesel" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 border border-transparent cursor-pointer">Diésel VI</button>
+            </div>
           </div>
         </div>
 
-        <!-- Playback & View Controls -->
-        <div class="pt-2 border-t border-slate-800/80 flex flex-col gap-2">
+        <div class="pt-2 border-t border-[#1b1e26] flex flex-col gap-2">
           <div class="grid grid-cols-3 gap-1.5">
-            <button id="btn-play-pause" type="button" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer">
-              <span id="icon-play-pause">❚❚</span>
-              <span id="text-play-pause">Pausar</span>
+            <button id="btn-play-pause" type="button" class="flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-semibold bg-[#13161e] hover:bg-[#1a1e29] text-white border border-[#232834] cursor-pointer">
+              <span id="icon-play-pause">❚❚</span><span id="text-play-pause">Pausar</span>
             </button>
-            <button id="btn-restart-sim" type="button" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-              <span>↻</span>
-              <span>Reiniciar</span>
-            </button>
-            <button id="btn-center-map" type="button" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition cursor-pointer">
-              <span>🎯</span>
-              <span>Centrar</span>
-            </button>
+            <button id="btn-restart-sim" type="button" class="py-1.5 rounded-lg text-xs font-semibold bg-[#13161e] hover:bg-[#1a1e29] text-zinc-200 border border-[#232834] cursor-pointer">↻ Reiniciar</button>
+            <button id="btn-center-map" type="button" class="py-1.5 rounded-lg text-xs font-semibold bg-[#13161e] hover:bg-[#1a1e29] text-cyan-300 border border-[#232834] cursor-pointer">🎯 Centrar</button>
           </div>
-          <button id="btn-toggle-view" type="button" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-600/30 to-blue-600/30 hover:from-cyan-600/40 hover:to-blue-600/40 text-cyan-200 border border-cyan-500/40 transition cursor-pointer">
-            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
-            </svg>
-            <span id="text-toggle-view">Cambiar a Perspectiva Isométrica 3D</span>
+          <button id="btn-toggle-view" type="button" class="w-full py-1.5 rounded-lg text-xs font-bold bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-200 border border-cyan-500/40 cursor-pointer">
+            <span id="text-toggle-view">Vista Isométrica 3D</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- COLUMN 2 (CENTER): REAL LEAFLET GEOGRAPHIC TWIN + HEATMAP (5 cols)  -->
-    <!-- =================================================================== -->
-    <section class="xl:col-span-5 flex flex-col gap-3.5">
-      <div class="rounded-2xl bg-[#111827]/95 border border-slate-800/90 shadow-2xl overflow-hidden flex flex-col h-full min-h-[640px]">
-        <!-- Map Top Bar -->
-        <div class="px-4 py-2.5 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 z-20">
+    <!-- COLUMNA CENTRAL: MAPA INTERACTIVO -->
+    <section class="xl:col-span-5 flex flex-col">
+      <div class="rounded-2xl bg-[#0a0c10] border border-[#1b1e26] overflow-hidden flex flex-col h-full min-h-[650px]">
+        <div class="px-3.5 py-2 bg-[#07080b] border-b border-[#1b1e26] flex items-center justify-between gap-2 z-20">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-            <span id="map-scenario-title" class="text-xs font-mono font-bold text-cyan-300 uppercase tracking-wide">
-              ESCENARIO 2B: CIRCUITO LEOBUS + ANDADOR (12 UDS.)
-            </span>
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span id="map-scenario-title" class="text-[11px] font-mono font-bold text-cyan-300 uppercase">ESC. 2B · LEOBUS + ANDADOR (12 UDS.)</span>
           </div>
-          <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
-            <span>Traza: <strong class="text-white">6.65 km</strong></span>
-            <span>Vuelta: <strong class="text-white">11.9 min</strong></span>
-          </div>
+          <span class="text-[11px] font-mono text-zinc-400">6.65 km · 11.9 min</span>
         </div>
 
-        <!-- Tactile Spatial Layers Toolbar (4 Layers) -->
-        <div class="px-3 py-2 bg-slate-900/95 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5 z-20">
-          <span class="text-[10px] font-mono uppercase text-slate-400 mr-1">Capas:</span>
-          <button id="layer-heatmap" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/50 transition cursor-pointer">
-            🔥 Calor Conflictos
-          </button>
-          <button id="layer-isochrones" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-500/50 transition cursor-pointer">
-            ◎ Isócronas 350m
-          </button>
-          <button id="layer-campuses" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-500/50 transition cursor-pointer">
-            🏛 Polígonos UDG
-          </button>
-          <button id="layer-promenade" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lime-500/20 text-lime-200 border border-lime-500/50 transition cursor-pointer">
-            🌿 Eje Peatonal
-          </button>
+        <div class="px-3 py-1.5 bg-[#0c0e13] border-b border-[#1b1e26] flex flex-wrap items-center gap-1.5 z-20">
+          <button id="layer-heatmap" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-500/15 text-rose-200 border border-rose-500/45 cursor-pointer">🔥 Calor</button>
+          <button id="layer-isochrones" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-500/45 cursor-pointer">◎ 350m</button>
+          <button id="layer-campuses" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/45 cursor-pointer">🏛 Campus</button>
+          <button id="layer-promenade" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-lime-500/15 text-lime-200 border border-lime-500/45 cursor-pointer">🌿 Andador</button>
         </div>
 
-        <!-- Real Interactive Map Container -->
-        <div id="map-wrapper" class="relative flex-1 w-full bg-[#050811] min-h-[500px] overflow-hidden">
+        <div id="map-wrapper" class="relative flex-1 w-full bg-[#030406] min-h-[520px] overflow-hidden">
           <div id="map-perspective-container">
             <div id="map"></div>
           </div>
 
-          <!-- Floating Stop Inspector Card (appears on tap/click of any stop pin) -->
-          <div id="stop-inspector" class="hidden absolute top-3 right-3 w-72 rounded-xl bg-slate-950/95 backdrop-blur-md border border-cyan-500/55 p-3.5 shadow-2xl z-[1000]">
+          <!-- Inspector de Parada -->
+          <div id="stop-inspector" class="hidden absolute top-3 right-3 w-64 rounded-xl bg-[#07080b]/95 backdrop-blur-md border border-cyan-500/50 p-3 shadow-2xl z-[1000]">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span id="insp-type" class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">NODO INTERMODAL</span>
-                <h3 id="insp-name" class="text-sm font-bold text-white mt-1">P1. L3 Mercado del Mar</h3>
+                <span id="insp-type" class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300">NODO</span>
+                <h3 id="insp-name" class="text-xs font-bold text-white mt-1">P1. L3 Mercado del Mar</h3>
               </div>
-              <button id="btn-close-inspector" type="button" class="text-slate-400 hover:text-white text-xs p-1 cursor-pointer">✕</button>
+              <button id="btn-close-inspector" type="button" class="text-zinc-400 hover:text-white text-xs cursor-pointer">✕</button>
             </div>
-            <p id="insp-desc" class="text-[11px] text-slate-300 mt-1.5 leading-snug">
-              Nodo intermodal poniente (Tren Ligero L3). Conecta estudiantes metropolitanos con CUCEA y CCU.
-            </p>
-            <div class="mt-2.5 pt-2.5 border-t border-slate-800 grid grid-cols-2 gap-2 text-xs">
-              <div class="bg-slate-900/90 p-2 rounded-lg">
-                <span class="text-[10px] text-slate-400 block">Esperando ahora</span>
-                <span id="insp-waiting" class="font-mono font-bold text-amber-300 text-sm">14 pax</span>
+            <p id="insp-desc" class="text-[10.5px] text-zinc-400 mt-1 leading-snug"></p>
+            <div class="mt-2 pt-2 border-t border-[#1c1f26] grid grid-cols-2 gap-1.5 text-[11px]">
+              <div class="bg-[#101319] p-1.5 rounded">
+                <span class="text-[9px] text-zinc-400 block">En espera</span>
+                <span id="insp-waiting" class="font-mono font-bold text-amber-300">14 pax</span>
               </div>
-              <div class="bg-slate-900/90 p-2 rounded-lg">
-                <span class="text-[10px] text-slate-400 block">Espera media</span>
-                <span id="insp-wait-time" class="font-mono font-bold text-cyan-300 text-sm">2.8 min</span>
+              <div class="bg-[#101319] p-1.5 rounded">
+                <span class="text-[9px] text-zinc-400 block">Espera media</span>
+                <span id="insp-wait-time" class="font-mono font-bold text-cyan-300">2.8 min</span>
               </div>
-              <div class="bg-slate-900/90 p-2 rounded-lg">
-                <span class="text-[10px] text-slate-400 block">Rezagados (Cupo 35)</span>
-                <span id="insp-denied" class="font-mono font-bold text-rose-400 text-xs">0 pax</span>
+              <div class="bg-[#101319] p-1.5 rounded">
+                <span class="text-[9px] text-zinc-400 block">Rezagados</span>
+                <span id="insp-denied" class="font-mono font-bold text-rose-400">0 pax</span>
               </div>
-              <div class="bg-slate-900/90 p-2 rounded-lg">
-                <span class="text-[10px] text-slate-400 block">Dwell / Perfil O-D</span>
-                <span id="insp-od-role" class="font-mono font-bold text-slate-200 text-xs">Generador 34%</span>
+              <div class="bg-[#101319] p-1.5 rounded">
+                <span class="text-[9px] text-zinc-400 block">Perfil O-D</span>
+                <span id="insp-od-role" class="font-mono font-bold text-zinc-200">34%</span>
               </div>
-              <div class="col-span-2 bg-slate-900/90 p-2 rounded-lg flex items-center justify-between">
-                <span class="text-[10px] text-slate-400">Nivel de Servicio (LOS):</span>
-                <span id="insp-los" class="font-mono font-bold text-emerald-400 text-xs">A · Fluido (&lt;3 min)</span>
+              <div class="col-span-2 bg-[#101319] p-1.5 rounded flex justify-between">
+                <span class="text-[9px] text-zinc-400">LOS:</span>
+                <span id="insp-los" class="font-mono font-bold text-emerald-400 text-[10px]">A · Fluido</span>
               </div>
-              <div class="col-span-2 text-[10px] font-mono text-cyan-400/90 flex justify-between px-1">
-                <span id="insp-coords">Lat: 20.72875 · Lng: -103.38919</span>
-                <span>WGS84</span>
+              <div class="col-span-2 text-[9px] font-mono text-cyan-400/80 flex justify-between px-0.5">
+                <span id="insp-coords"></span><span>WGS84</span>
               </div>
             </div>
           </div>
 
-          <!-- Bottom-Left Compact Legend Overlay -->
-          <div class="absolute bottom-3 left-3 max-w-[94%] sm:max-w-md rounded-xl bg-slate-950/90 backdrop-blur-md border border-slate-800/90 p-2.5 text-[11px] pointer-events-none z-[1000] shadow-xl">
-            <div class="font-bold text-slate-200 mb-1 tracking-wide uppercase text-[10px]">Simbología Activa (Haz clic en cualquier parada P1–P6)</div>
-            <div class="grid grid-cols-2 gap-x-3 gap-y-1 font-medium">
-              <div class="flex items-center gap-1.5 text-rose-400">
-                <span class="inline-block w-3 text-center font-bold">●</span>
-                <span>Auto particular</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-slate-100">
-                <span class="inline-block w-3 text-center">●</span>
-                <span>Peatón directo</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-emerald-400">
-                <span class="inline-block w-3 text-center">●</span>
-                <span>Usuario Leobus</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-amber-300">
-                <span class="inline-block w-3 text-center">●</span>
-                <span>Esperando en parada</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-sky-400">
-                <span class="inline-block w-3 text-center font-bold">■</span>
-                <span>Bus (ocup./35)</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-cyan-300">
-                <span class="inline-block w-3 text-center font-bold">━</span>
-                <span>Ruta · <span class="text-lime-400">━ Andador</span></span>
-              </div>
-            </div>
+          <!-- Leyenda minimalista -->
+          <div class="absolute bottom-2.5 left-2.5 rounded-lg bg-[#07080b]/92 backdrop-blur-md border border-[#1f232c] px-2.5 py-1.5 text-[10.5px] font-medium pointer-events-none z-[1000] flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="text-rose-400">● Auto</span>
+            <span class="text-zinc-100">● Peatón</span>
+            <span class="text-emerald-400">● Leobus</span>
+            <span class="text-amber-300">● Espera</span>
+            <span class="text-sky-400">■ Bus</span>
+            <span class="text-cyan-300">━ Ruta</span>
+            <span class="text-lime-400">━ Andador</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- COLUMN 3 (RIGHT): COMPACT KPIs & LARGE RADIAL CONTRAST DIAGRAM      -->
-    <!-- =================================================================== -->
-    <section class="xl:col-span-4 flex flex-col gap-3.5">
-      <!-- 3. Matrix of 6 Official City Science KPIs -->
-      <div class="rounded-2xl bg-[#111827]/95 border border-slate-800/90 p-3.5 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Matriz de KPIs · Ciudad UDG (Proyecto 1)</h2>
-          <span id="gama-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">CALIBRADO GAMA (n=30) · IC 95%</span>
+    <!-- COLUMNA DERECHA: KPIs & RADAR AMPLIADO -->
+    <section class="xl:col-span-4 flex flex-col gap-3">
+      <div class="rounded-2xl bg-[#0a0c10] border border-[#1b1e26] p-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Indicadores Clave</h2>
+          <span id="gama-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-500/30">GAMA · n=30</span>
         </div>
 
-        <!-- Live Operational Telemetry Strip -->
-        <div class="mb-2.5 px-2.5 py-1.5 rounded-xl bg-slate-950/90 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono">
-          <div><span class="text-slate-400">En andén:</span> <strong id="op-queue-total" class="text-amber-300">0 pax</strong></div>
-          <div><span class="text-slate-400">Abordados:</span> <strong id="op-boarded-total" class="text-emerald-400">0 pax</strong></div>
-          <div><span class="text-slate-400">Regularidad:</span> <strong id="op-bunching-status" class="text-cyan-300">Estable (CV 0.14)</strong></div>
+        <div class="mb-2 px-2.5 py-1 rounded-lg bg-[#06070a] border border-[#1b1e26] flex items-center justify-between text-[10.5px] font-mono">
+          <span>Andén: <strong id="op-queue-total" class="text-amber-300">0 pax</strong></span>
+          <span>Abordados: <strong id="op-boarded-total" class="text-emerald-400">0 pax</strong></span>
+          <strong id="op-bunching-status" class="text-cyan-300">CV 0.14</strong>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <!-- KPI 1 -->
-          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-[10.5px] font-semibold text-slate-400">KPI 1 · Tiempo Puerta a Puerta</div>
-            <div class="flex items-baseline justify-between mt-0.5">
-              <span id="kpi1-val" class="text-lg sm:text-xl font-mono font-extrabold text-amber-300">18.4 <span class="text-[11px] font-normal text-slate-400">±0.3</span></span>
-              <span class="text-[11px] font-mono text-slate-400">min/pax</span>
+        <div class="grid grid-cols-2 gap-1.5">
+          <div class="p-2 rounded-xl bg-[#101319] border border-[#1e222b]">
+            <div class="text-[10px] text-zinc-400">Puerta a Puerta</div>
+            <div class="flex items-baseline justify-between">
+              <span id="kpi1-val" class="text-base font-mono font-extrabold text-amber-300">18.4 <span class="text-[10px] font-normal text-zinc-400">±0.3</span></span>
+              <span class="text-[10px] font-mono text-zinc-500">min</span>
             </div>
-            <div id="kpi1-delta" class="text-[10.5px] font-mono text-emerald-400 mt-0.5">-1.2 min vs Base (19.6m)</div>
+            <div id="kpi1-delta" class="text-[10px] font-mono text-emerald-400">-1.2 min vs Base</div>
           </div>
 
-          <!-- KPI 2 -->
-          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-[10.5px] font-semibold text-slate-400">KPI 2 · Demanda Leobus</div>
-            <div class="flex items-baseline justify-between mt-0.5">
-              <span id="kpi2-val" class="text-lg sm:text-xl font-mono font-extrabold text-emerald-400">2,076 <span class="text-[11px] font-normal text-slate-400">±26</span></span>
-              <span class="text-[11px] font-mono text-slate-400">pax</span>
+          <div class="p-2 rounded-xl bg-[#101319] border border-[#1e222b]">
+            <div class="text-[10px] text-zinc-400">Demanda Leobus</div>
+            <div class="flex items-baseline justify-between">
+              <span id="kpi2-val" class="text-base font-mono font-extrabold text-emerald-400">2,076 <span class="text-[10px] font-normal text-zinc-400">±26</span></span>
+              <span class="text-[10px] font-mono text-zinc-500">pax</span>
             </div>
-            <div id="kpi2-delta" class="text-[10.5px] font-mono text-emerald-400/90 mt-0.5">46.1% captura demanda</div>
+            <div id="kpi2-delta" class="text-[10px] font-mono text-emerald-400/90">46.1% demanda</div>
           </div>
 
-          <!-- KPI 3 -->
-          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-[10.5px] font-semibold text-slate-400">KPI 3 · Viajes Auto Evitados</div>
-            <div class="flex items-baseline justify-between mt-0.5">
-              <span id="kpi3-val" class="text-lg sm:text-xl font-mono font-extrabold text-cyan-300">1,137</span>
-              <span class="text-[11px] font-mono text-slate-400">viajes</span>
+          <div class="p-2 rounded-xl bg-[#101319] border border-[#1e222b]">
+            <div class="text-[10px] text-zinc-400">Autos Evitados</div>
+            <div class="flex items-baseline justify-between">
+              <span id="kpi3-val" class="text-base font-mono font-extrabold text-cyan-300">1,137</span>
+              <span class="text-[10px] font-mono text-zinc-500">viajes</span>
             </div>
-            <div id="kpi3-delta" class="text-[10.5px] font-mono text-cyan-400/90 mt-0.5">Sustitución 45%</div>
+            <div id="kpi3-delta" class="text-[10px] font-mono text-cyan-400/90">45% tasa</div>
           </div>
 
-          <!-- KPI 4 -->
-          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-[10.5px] font-semibold text-slate-400">KPI 4 · Cobertura &lt; 5 min</div>
-            <div class="flex items-baseline justify-between mt-0.5">
-              <span id="kpi4-val" class="text-lg sm:text-xl font-mono font-extrabold text-white">86.8%</span>
-              <span class="text-[11px] font-mono text-slate-400">&le;350m</span>
+          <div class="p-2 rounded-xl bg-[#101319] border border-[#1e222b]">
+            <div class="text-[10px] text-zinc-400">Cobertura ≤350m</div>
+            <div class="flex items-baseline justify-between">
+              <span id="kpi4-val" class="text-base font-mono font-extrabold text-white">86.8%</span>
+              <span class="text-[10px] font-mono text-zinc-500">&lt;5 min</span>
             </div>
-            <div class="text-[10px] font-mono text-slate-400 mt-0.5">6 nodos intermodales</div>
+            <div class="text-[10px] font-mono text-zinc-500">6 paradas</div>
           </div>
 
-          <!-- KPI 5 -->
-          <div class="p-2.5 rounded-xl bg-gradient-to-br from-emerald-950/45 to-slate-900/90 border border-emerald-500/30">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[10.5px] font-semibold text-emerald-300">KPI 5 · Balance Neto CO₂e</span>
-              <span id="kpi5-fleet-tag" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">ELÉCTRICA</span>
+          <div class="p-2 rounded-xl bg-[#0a1410] border border-emerald-500/30">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-emerald-300">Balance CO₂e</span>
+              <span id="kpi5-fleet-tag" class="text-[9px] font-mono px-1 rounded bg-emerald-500/20 text-emerald-300">ELÉCTRICA</span>
             </div>
-            <div id="kpi5-val" class="text-lg sm:text-xl font-mono font-extrabold text-emerald-400 mt-0.5">-811.7 <span class="text-xs font-normal text-emerald-200">kg</span></div>
-            <div class="text-[10px] font-mono text-slate-400 mt-0.5">Ahorro neto ventana 80m</div>
+            <div id="kpi5-val" class="text-base font-mono font-extrabold text-emerald-400">-811.7 <span class="text-xs font-normal text-emerald-200">kg</span></div>
           </div>
 
-          <!-- KPI 6: Safety -->
-          <div class="p-2.5 rounded-xl bg-gradient-to-br from-cyan-950/45 to-slate-900/90 border border-cyan-500/30">
-            <div class="text-[10.5px] font-semibold text-cyan-300">Seguridad · Conflictos</div>
-            <div id="conflicts-val" class="text-lg sm:text-xl font-mono font-extrabold text-white mt-0.5">2,019 <span class="text-[11px] font-normal text-slate-400">±362</span></div>
-            <div id="conflicts-delta" class="text-[10px] font-mono font-bold text-emerald-400 mt-0.5">-54.7% vs Base</div>
+          <div class="p-2 rounded-xl bg-[#0a1317] border border-cyan-500/30">
+            <div class="text-[10px] text-cyan-300">Conflictos Viales</div>
+            <div id="conflicts-val" class="text-base font-mono font-extrabold text-white">2,019 <span class="text-[10px] font-normal text-zinc-400">±362</span></div>
+            <div id="conflicts-delta" class="text-[10px] font-mono font-bold text-emerald-400">-54.7% vs Base</div>
           </div>
         </div>
       </div>
 
-      <!-- 4. Large Radial Contrast Diagram (Radar Chart SVG) -->
-      <div class="rounded-2xl bg-[#111827]/95 border border-slate-800/90 p-4 shadow-xl flex-1 flex flex-col justify-between min-h-[385px]">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">4. Contraste Radial Multi-Escenario</h3>
-            <span class="text-[10.5px] font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/30">Índice Normalizado (0–100)</span>
-          </div>
-          <p class="text-xs text-slate-400">
-            Mayor área = mejor desempeño integral en movilidad, seguridad vial y descarbonización.
-          </p>
+      <!-- Radar Interactivo Ampliado -->
+      <div class="rounded-2xl bg-[#0a0c10] border border-[#1b1e26] p-3.5 flex-1 flex flex-col justify-between min-h-[410px] relative">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Contraste Multi-Escenario</h3>
+          <span id="radar-composite-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-500/35">
+            Índice: 82/100 (+43 vs Base)
+          </span>
         </div>
 
-        <!-- Responsive SVG Radar Chart -->
+        <div id="radar-tooltip" class="hidden absolute top-11 left-3.5 right-3.5 rounded-xl bg-[#07080b]/95 backdrop-blur-md border border-cyan-500/50 px-3 py-2 text-[11px] font-mono z-30 shadow-xl pointer-events-none">
+          <div class="flex items-center justify-between text-cyan-300 font-bold mb-1">
+            <span id="rt-title">Rapidez Puerta-Puerta</span>
+            <span id="rt-score">Score: 76/100</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-[10.5px]">
+            <div class="text-zinc-400">Base: <strong id="rt-base" class="text-zinc-200">19.6m</strong></div>
+            <div class="text-amber-300/90">2A: <strong id="rt-2a" class="text-amber-300">21.7m</strong></div>
+            <div class="text-cyan-300">Activo: <strong id="rt-act" class="text-white">18.4m</strong></div>
+          </div>
+        </div>
+
         <div class="flex-1 flex items-center justify-center w-full my-1">
-          <svg id="radar-svg" viewBox="0 0 540 370" class="w-full h-full max-h-[335px] overflow-visible"></svg>
+          <svg id="radar-svg" viewBox="0 0 540 410" class="w-full h-full max-h-[375px] overflow-visible"></svg>
         </div>
 
-        <!-- Radar Legend -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-2 border-t border-slate-800/80 text-xs font-mono">
-          <div class="flex items-center gap-1.5 text-slate-300">
-            <span class="w-3 h-3 rounded-sm bg-slate-400/30 border border-slate-400 inline-block"></span>
-            <span>Esc. 1 (Base)</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-amber-300">
-            <span class="w-3 h-3 rounded-sm bg-amber-400/25 border border-amber-400 inline-block"></span>
-            <span>Esc. 2A (6 uds)</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-cyan-300 font-bold">
-            <span class="w-3 h-3 rounded-sm bg-cyan-400/35 border-2 border-cyan-400 inline-block"></span>
-            <span id="radar-active-label">Esc. 2B Activo (12 uds)</span>
-          </div>
+        <div class="flex items-center justify-center gap-3 pt-2 border-t border-[#1b1e26] text-[11px] font-mono">
+          <button type="button" id="toggle-radar-1" class="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[#151821] text-zinc-300 transition cursor-pointer" title="Mostrar/ocultar Escenario 1">
+            <span class="w-2.5 h-2.5 bg-zinc-400/35 border border-zinc-400 inline-block"></span>Esc. 1
+          </button>
+          <button type="button" id="toggle-radar-2a" class="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[#151821] text-amber-300 transition cursor-pointer" title="Mostrar/ocultar Escenario 2A">
+            <span class="w-2.5 h-2.5 bg-amber-400/25 border border-amber-400 inline-block"></span>Esc. 2A
+          </button>
+          <button type="button" id="toggle-radar-act" class="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[#151821] text-cyan-300 font-bold transition cursor-pointer" title="Mostrar/ocultar Escenario Activo">
+            <span class="w-2.5 h-2.5 bg-cyan-400/40 border border-cyan-400 inline-block"></span><span id="radar-active-label">Esc. 2B (12 uds)</span>
+          </button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: SCIENTIFIC & POLICY FINDINGS (CITY SCIENCE MATRIX)             -->
-  <!-- ===================================================================== -->
-  <div id="modal-findings" class="hidden fixed inset-0 z-[2000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
-    <div class="w-full max-w-2xl rounded-2xl bg-[#111827] border border-cyan-500/50 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+  <!-- MODAL HALLAZGOS -->
+  <div id="modal-findings" class="hidden fixed inset-0 z-[2000] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="w-full max-w-xl rounded-2xl bg-[#0a0c10] border border-cyan-500/45 p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1b1e26]">
         <div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Síntesis Técnica · Calibración GAMA ABM (30 Corridas)</span>
-          <h3 class="text-lg font-bold text-white">Hallazgos Clave para Toma de Decisiones · Ciudad UDG</h3>
+          <span class="text-[10px] font-mono uppercase text-cyan-400">Calibración GAMA ABM · 30 Corridas</span>
+          <h3 class="text-base font-bold text-white">Hallazgos Clave · Ciudad UDG</h3>
         </div>
-        <button id="btn-close-findings" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer">✕</button>
+        <button id="btn-close-findings" type="button" class="text-zinc-400 hover:text-white p-1 cursor-pointer">✕</button>
       </div>
 
-      <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-          <h4 class="font-bold text-cyan-300 mb-1">1. Validación Geométrica y Operativa del Circuito (6.65 km)</h4>
-          <p>El trazado bidireccional conectando <strong class="text-white">P1. L3 Mercado del Mar</strong> con <strong class="text-white">CCU/Telmex, Estadio, CUCSH Belenes, CUCEA y Mi Macro CCU</strong> recorre exactamente <span class="font-mono text-cyan-300">6.65 km</span>, completando una vuelta operativa en <span class="font-mono text-cyan-300">~11.9 min</span> a velocidad comercial de 35 km/h.</p>
+      <div class="mt-3.5 space-y-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-[#101319] border border-[#1e222b]">
+          <h4 class="font-bold text-cyan-300 mb-1">1. Circuito Bidireccional (6.65 km)</h4>
+          <p>Conecta <strong class="text-white">L3 Mercado del Mar, CCU/Telmex, Estadio, CUCSH Belenes, CUCEA y Mi Macro CCU</strong> con vuelta operativa de <span class="font-mono text-cyan-300">11.9 min</span>.</p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-          <h4 class="font-bold text-amber-300 mb-1">2. Efecto Umbral de Frecuencia (Paradoja de Espera)</h4>
-          <p>Operar el circuito con una flota subdimensionada (<span class="font-mono text-amber-300">6 unidades</span>, Escenario 2A) incrementa el tiempo puerta a puerta de <span class="font-mono">19.6 ± 0.2 min</span> a <span class="font-mono text-amber-300">21.7 ± 0.1 min</span> porque la espera en parada supera el ahorro de caminata. Al escalar a <span class="font-mono text-emerald-400">12 unidades</span> (headway &lt; 3 min, Escenario 2B), el tiempo cae por debajo de la línea base a <span class="font-mono text-emerald-400">18.4 ± 0.3 min</span> y la demanda atendida sube a <span class="font-mono text-emerald-400">2,076 ± 26 pax</span>.</p>
+        <div class="p-3 rounded-xl bg-[#101319] border border-[#1e222b]">
+          <h4 class="font-bold text-amber-300 mb-1">2. Umbral de Frecuencia (Paradoja de Espera)</h4>
+          <p>Con <span class="font-mono text-amber-300">6 unidades</span> (Esc. 2A), el tiempo puerta a puerta sube de <span class="font-mono">19.6 ± 0.2</span> a <span class="font-mono text-amber-300">21.7 ± 0.1 min</span>. Al escalar a <span class="font-mono text-emerald-400">12 unidades</span> (Esc. 2B), baja a <span class="font-mono text-emerald-400">18.4 ± 0.3 min</span> y captura <span class="font-mono text-emerald-400">2,076 ± 26 pax</span>.</p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-          <h4 class="font-bold text-emerald-400 mb-1">3. Seguridad Vial (-54.7% Conflictos) y Descarbonización Neta</h4>
-          <p>La peatonalización del corredor central (CCU – Estadio – Belenes) junto con el desvío vehicular al par vial reduce los conflictos peatón–vehículo de <span class="font-mono text-rose-400">4,461 ± 667</span> a <span class="font-mono text-emerald-400">2,019 ± 362 eventos</span>, evitando <span class="font-mono text-cyan-300">1,137 viajes en auto</span> y generando un balance neto de <span class="font-mono text-emerald-400">-811.7 kg CO₂e</span> por ventana pico matutina.</p>
+        <div class="p-3 rounded-xl bg-[#101319] border border-[#1e222b]">
+          <h4 class="font-bold text-emerald-400 mb-1">3. Seguridad Vial (-54.7%) y Descarbonización</h4>
+          <p>El andador peatonal reduce los conflictos de <span class="font-mono text-rose-400">4,461 ± 667</span> a <span class="font-mono text-emerald-400">2,019 ± 362</span>, evitando <span class="font-mono text-cyan-300">1,137 viajes en auto</span> (<span class="font-mono text-emerald-400">-811.7 kg CO₂e</span> por pico).</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: UNIFIED LEAFLET + GAMA CALIBRATED ENGINE + RADAR SVG      -->
-  <!-- ===================================================================== -->
+  <!-- MOTOR DE SIMULACIÓN Y GRÁFICAS -->
   <script>
     (function () {
-      // -----------------------------------------------------------------------
-      // 1. DEFAULT CALIBRATED GAMA BENCHMARK MATRIX (30 BATCH RUNS)
-      // -----------------------------------------------------------------------
       const DEFAULT_GAMA_PRESETS = {
         '1': {
           label: 'Escenario 1: Base Actual (Sin Leobus)',
@@ -654,23 +511,18 @@
         const b2b = GAMA_PRESETS['2B'].kpis;
 
         const sc1El = document.getElementById('sc1-card-desc');
-        if (sc1El) {
-          sc1El.innerHTML = `Caminata directa y tráfico mixto en corredor central. <span class="text-slate-300 font-mono">${b1.kpi1.toFixed(1)} min</span> puerta-puerta · <span class="text-rose-400 font-mono">${Math.round(b1.conflicts).toLocaleString('es-MX')}</span> conflictos.`;
-        }
+        if (sc1El) sc1El.textContent = `${b1.kpi1.toFixed(1)} min · ${Math.round(b1.conflicts).toLocaleString('es-MX')} conflictos`;
+
         const sc2aEl = document.getElementById('sc2a-card-desc');
-        if (sc2aEl) {
-          sc2aEl.innerHTML = `Frecuencia insuficiente penaliza espera (<span class="text-amber-300 font-mono">${b2a.kpi1.toFixed(1)} min</span> total; <span class="text-slate-300 font-mono">${Math.round(b2a.kpi2).toLocaleString('es-MX')} pax</span> abordados).`;
-        }
+        if (sc2aEl) sc2aEl.textContent = `${b2a.kpi1.toFixed(1)} min (paradoja) · ${Math.round(b2a.kpi2).toLocaleString('es-MX')} pax`;
+
         const sc2bEl = document.getElementById('sc2b-card-desc');
         if (sc2bEl) {
           const confDrop = (((b2b.conflicts - b1.conflicts) / b1.conflicts) * 100).toFixed(1);
-          sc2bEl.innerHTML = `Par vial bidireccional (headway ~2.9 min) + andador peatonal: <span class="text-emerald-400 font-mono">${confDrop}%</span> conflictos y <span class="text-cyan-300 font-mono">${Math.round(b2b.kpi2).toLocaleString('es-MX')} pax</span>.`;
+          sc2bEl.textContent = `${b2b.kpi1.toFixed(1)} min · ${confDrop}% conflictos · ${Math.round(b2b.kpi2).toLocaleString('es-MX')} pax`;
         }
       }
 
-      // -----------------------------------------------------------------------
-      // 2. APPLICATION STATE
-      // -----------------------------------------------------------------------
       const state = {
         scenarioKey: '2B',
         activeScenario: 2,
@@ -687,139 +539,48 @@
         showIsochrones: true,
         showCampuses: true,
         showPromenade: true,
-        baseMap: 'dark'
+        baseMap: 'dark',
+        radarShow1: true,
+        radarShow2A: true,
+        radarShowAct: true
       };
 
-      // -----------------------------------------------------------------------
-      // 3. REAL GEOGRAPHIC DATA (WGS84 · ZAPOPAN / CIUDAD UDG)
-      // -----------------------------------------------------------------------
       const CENTER_WGS84 = [20.7365, -103.3805];
 
       const STOPS = [
-        {
-          id: 'P1',
-          name: 'P1. L3 Mercado del Mar',
-          type: 'transit',
-          lat: 20.728752,
-          lng: -103.389188,
-          baseWait: 16,
-          desc: 'Nodo intermodal poniente (Tren Ligero L3). Conecta estudiantes metropolitanos con CUCEA y CCU sin cruzar vialidades primarias.'
-        },
-        {
-          id: 'P2',
-          name: 'P2. CCU / Audit. Telmex',
-          type: 'cultural',
-          lat: 20.733777,
-          lng: -103.381626,
-          baseWait: 11,
-          desc: 'Corazón cultural (Auditorio Telmex, Conjunto Santander, Biblioteca Pública y Cineteca FICG).'
-        },
-        {
-          id: 'P3',
-          name: 'P3. Nuevo Estadio',
-          type: 'stadium',
-          lat: 20.733753,
-          lng: -103.375535,
-          baseWait: 7,
-          desc: 'Nodo oriente del polígono de transformación y conexión directa con el andador peatonal.'
-        },
-        {
-          id: 'P4',
-          name: 'P4. CUCSH Belenes',
-          type: 'campus',
-          lat: 20.740500,
-          lng: -103.374800,
-          baseWait: 14,
-          desc: 'Campus Ciencias Sociales y Humanidades + bolsa de estacionamiento Park & Ride (528 cajones).'
-        },
-        {
-          id: 'P5',
-          name: 'P5. CUCEA',
-          type: 'campus',
-          lat: 20.742500,
-          lng: -103.380200,
-          baseWait: 19,
-          desc: 'Campus Ciencias Económico Administrativas (>20,000 estudiantes) + estacionamiento disuasorio (1,274 cajones).'
-        },
-        {
-          id: 'P6',
-          name: 'P6. Mi Macro CCU',
-          type: 'transit',
-          lat: 20.738939,
-          lng: -103.381113,
-          baseWait: 15,
-          desc: 'Estación BRT Mi Macro Periférico Norte, principal puerta de acceso masivo norte-sur.'
-        }
+        { id: 'P1', name: 'P1. L3 Mercado del Mar', type: 'transit', lat: 20.728752, lng: -103.389188, desc: 'Nodo intermodal Tren Ligero L3.' },
+        { id: 'P2', name: 'P2. CCU / Audit. Telmex', type: 'cultural', lat: 20.733777, lng: -103.381626, desc: 'Auditorio Telmex, Santander y Biblioteca.' },
+        { id: 'P3', name: 'P3. Nuevo Estadio', type: 'stadium', lat: 20.733753, lng: -103.375535, desc: 'Nodo oriente y acceso al andador.' },
+        { id: 'P4', name: 'P4. CUCSH Belenes', type: 'campus', lat: 20.740500, lng: -103.374800, desc: 'Campus Belenes + Park & Ride (528 cajones).' },
+        { id: 'P5', name: 'P5. CUCEA', type: 'campus', lat: 20.742500, lng: -103.380200, desc: 'Campus CUCEA + estacionamiento (1,274 cajones).' },
+        { id: 'P6', name: 'P6. Mi Macro CCU', type: 'transit', lat: 20.738939, lng: -103.381113, desc: 'Estación BRT Mi Macro Periférico Norte.' }
       ];
 
       const CAMPUS_POLYGONS = [
-        {
-          name: 'CUCEA (UDG)',
-          color: '#818cf8',
-          coords: [[20.7445, -103.3832], [20.7448, -103.3782], [20.7404, -103.3778], [20.7402, -103.3822]]
-        },
-        {
-          name: 'CUCSH BELENES',
-          color: '#38bdf8',
-          coords: [[20.7424, -103.3768], [20.7426, -103.3728], [20.7382, -103.3725], [20.7380, -103.3765]]
-        },
-        {
-          name: 'CCU / SANTANDER / TELMEX',
-          color: '#fb923c',
-          coords: [[20.7368, -103.3835], [20.7368, -103.3792], [20.7322, -103.3792], [20.7322, -103.3835]]
-        },
-        {
-          name: 'ESTADIO / PARQUE',
-          color: '#facc15',
-          coords: [[20.7362, -103.3778], [20.7362, -103.3736], [20.7320, -103.3736], [20.7320, -103.3778]]
-        }
+        { name: 'CUCEA', color: '#818cf8', coords: [[20.7445, -103.3832], [20.7448, -103.3782], [20.7404, -103.3778], [20.7402, -103.3822]] },
+        { name: 'CUCSH BELENES', color: '#38bdf8', coords: [[20.7424, -103.3768], [20.7426, -103.3728], [20.7382, -103.3725], [20.7380, -103.3765]] },
+        { name: 'CCU / TELMEX', color: '#fb923c', coords: [[20.7368, -103.3835], [20.7368, -103.3792], [20.7322, -103.3792], [20.7322, -103.3835]] },
+        { name: 'ESTADIO', color: '#facc15', coords: [[20.7362, -103.3778], [20.7362, -103.3736], [20.7320, -103.3736], [20.7320, -103.3778]] }
       ];
 
-      // Real street circuit (6.65 km) following Av. Juan Pablo II, Parres Arias, Calle 2, Av. Enrique Díaz de León & Periférico Norte
       let LEOBUS_WAYPOINTS = [
-        [20.728752, -103.389188],
-        [20.729480, -103.388050],
-        [20.730260, -103.386880],
-        [20.731080, -103.385690],
-        [20.731920, -103.384520],
-        [20.732760, -103.383360],
-        [20.733450, -103.382380],
-        [20.733777, -103.381626],
-        [20.733790, -103.380120],
-        [20.733780, -103.378550],
-        [20.733765, -103.377020],
-        [20.733753, -103.375535],
-        [20.735120, -103.375380],
-        [20.736580, -103.375210],
-        [20.738020, -103.375050],
-        [20.739340, -103.374910],
-        [20.740500, -103.374800],
-        [20.741750, -103.374680],
-        [20.742980, -103.374620],
-        [20.743320, -103.375650],
-        [20.743120, -103.377180],
-        [20.742840, -103.378750],
-        [20.742500, -103.380200],
-        [20.741420, -103.380520],
-        [20.740180, -103.380840],
-        [20.738939, -103.381113],
-        [20.737650, -103.381320],
-        [20.736320, -103.381480],
-        [20.734950, -103.381580],
-        [20.733777, -103.381626],
-        [20.732760, -103.383360],
-        [20.731080, -103.385690],
-        [20.729480, -103.388050],
+        [20.728752, -103.389188], [20.729480, -103.388050], [20.730260, -103.386880],
+        [20.731080, -103.385690], [20.731920, -103.384520], [20.732760, -103.383360],
+        [20.733450, -103.382380], [20.733777, -103.381626], [20.733790, -103.380120],
+        [20.733780, -103.378550], [20.733765, -103.377020], [20.733753, -103.375535],
+        [20.735120, -103.375380], [20.736580, -103.375210], [20.738020, -103.375050],
+        [20.739340, -103.374910], [20.740500, -103.374800], [20.741750, -103.374680],
+        [20.742980, -103.374620], [20.743320, -103.375650], [20.743120, -103.377180],
+        [20.742840, -103.378750], [20.742500, -103.380200], [20.741420, -103.380520],
+        [20.740180, -103.380840], [20.738939, -103.381113], [20.737650, -103.381320],
+        [20.736320, -103.381480], [20.734950, -103.381580], [20.733777, -103.381626],
+        [20.732760, -103.383360], [20.731080, -103.385690], [20.729480, -103.388050],
         [20.728752, -103.389188]
       ];
 
       let PROMENADE_PATH = [
-        [20.738939, -103.381113],
-        [20.737720, -103.381080],
-        [20.736540, -103.380820],
-        [20.735450, -103.379850],
-        [20.734480, -103.378620],
-        [20.733920, -103.377100],
+        [20.738939, -103.381113], [20.737720, -103.381080], [20.736540, -103.380820],
+        [20.735450, -103.379850], [20.734480, -103.378620], [20.733920, -103.377100],
         [20.733753, -103.375535]
       ];
 
@@ -832,32 +593,18 @@
       ];
 
       const PED_NODES = {
-        P1:  [20.728752, -103.389188],
-        JP1: [20.730260, -103.386880],
-        JP2: [20.731920, -103.384520],
-        P2:  [20.733777, -103.381626],
-        OB1: [20.733785, -103.379600],
-        OB2: [20.733765, -103.377500],
-        P3:  [20.733753, -103.375535],
-        PR1: [20.734480, -103.378620],
-        PR2: [20.736540, -103.380820],
-        PA1: [20.736320, -103.381480],
-        P6:  [20.738939, -103.381113],
-        PA2: [20.740800, -103.380680],
-        P5:  [20.742500, -103.380200],
-        C2A: [20.737200, -103.375150],
-        P4:  [20.740500, -103.374800],
-        ED1: [20.742980, -103.374620],
-        PN1: [20.743120, -103.377180]
+        P1: [20.728752, -103.389188], JP1: [20.730260, -103.386880], JP2: [20.731920, -103.384520],
+        P2: [20.733777, -103.381626], OB1: [20.733785, -103.379600], OB2: [20.733765, -103.377500],
+        P3: [20.733753, -103.375535], PR1: [20.734480, -103.378620], PR2: [20.736540, -103.380820],
+        PA1: [20.736320, -103.381480], P6: [20.738939, -103.381113], PA2: [20.740800, -103.380680],
+        P5: [20.742500, -103.380200], C2A: [20.737200, -103.375150], P4: [20.740500, -103.374800],
+        ED1: [20.742980, -103.374620], PN1: [20.743120, -103.377180]
       };
 
       const PED_EDGES = [
-        ['P1', 'JP1'], ['JP1', 'JP2'], ['JP2', 'P2'],
-        ['P2', 'OB1'], ['OB1', 'OB2'], ['OB2', 'P3'],
-        ['P2', 'PA1'], ['PA1', 'P6'], ['P6', 'PA2'], ['PA2', 'P5'],
-        ['P3', 'C2A'], ['C2A', 'P4'], ['P4', 'ED1'],
-        ['P5', 'PN1'], ['PN1', 'ED1'],
-        ['OB1', 'PR1'], ['PR1', 'PR2'], ['PR2', 'P6'], ['PR2', 'PA1']
+        ['P1', 'JP1'], ['JP1', 'JP2'], ['JP2', 'P2'], ['P2', 'OB1'], ['OB1', 'OB2'], ['OB2', 'P3'],
+        ['P2', 'PA1'], ['PA1', 'P6'], ['P6', 'PA2'], ['PA2', 'P5'], ['P3', 'C2A'], ['C2A', 'P4'],
+        ['P4', 'ED1'], ['P5', 'PN1'], ['PN1', 'ED1'], ['OB1', 'PR1'], ['PR1', 'PR2'], ['PR2', 'P6'], ['PR2', 'PA1']
       ];
 
       const HEATMAP_HOTSPOTS = [
@@ -870,39 +617,18 @@
         { lat: 20.7405, lng: -103.3748, baseIntensity: 0.65, isCentral: false }
       ];
 
-      // -----------------------------------------------------------------------
-      // 4. LEAFLET MAP INITIALIZATION & BASE TILE SWITCHER
-      // -----------------------------------------------------------------------
-      const map = L.map('map', {
-        center: CENTER_WGS84,
-        zoom: 15,
-        zoomControl: true
-      });
+      const map = L.map('map', { center: CENTER_WGS84, zoom: 15, zoomControl: true });
 
       const TILE_LAYERS = {
-        dark: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          className: 'osm-dark-tiles',
-          maxZoom: 19
-        }),
-        sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Tiles &copy; Esri',
-          maxZoom: 19
-        }),
-        street: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          maxZoom: 19
-        })
+        dark: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OSM', className: 'osm-dark-tiles', maxZoom: 19 }),
+        sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 19 }),
+        street: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OSM', maxZoom: 19 })
       };
       TILE_LAYERS.dark.addTo(map);
 
       function setBaseMap(mode) {
-        Object.values(TILE_LAYERS).forEach(tl => {
-          if (map.hasLayer(tl)) map.removeLayer(tl);
-        });
-        if (mode !== 'grid' && TILE_LAYERS[mode]) {
-          TILE_LAYERS[mode].addTo(map);
-        }
+        Object.values(TILE_LAYERS).forEach(tl => { if (map.hasLayer(tl)) map.removeLayer(tl); });
+        if (mode !== 'grid' && TILE_LAYERS[mode]) TILE_LAYERS[mode].addTo(map);
         state.baseMap = mode;
 
         const btns = {
@@ -912,11 +638,9 @@
           grid: document.getElementById('btn-map-grid')
         };
         Object.entries(btns).forEach(([k, el]) => {
-          if (k === mode) {
-            el.className = 'px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition cursor-pointer';
-          } else {
-            el.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition cursor-pointer';
-          }
+          el.className = k === mode
+            ? 'px-2 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 cursor-pointer'
+            : 'px-2 py-1 rounded-md text-zinc-400 hover:text-white border border-transparent cursor-pointer';
         });
       }
 
@@ -925,9 +649,6 @@
       document.getElementById('btn-map-street').addEventListener('click', () => setBaseMap('street'));
       document.getElementById('btn-map-grid').addEventListener('click', () => setBaseMap('grid'));
 
-      // -----------------------------------------------------------------------
-      // 5. LEAFLET SPATIAL LAYERS (POLYGONS, ISOCHRONES, PROMENADE, ROUTE, HEAT)
-      // -----------------------------------------------------------------------
       const grpPolygons = L.layerGroup().addTo(map);
       const grpIsochrones = L.layerGroup().addTo(map);
       const grpPromenade = L.layerGroup().addTo(map);
@@ -937,23 +658,19 @@
       let heatLayer = null;
 
       CAMPUS_POLYGONS.forEach(p => {
-        L.polygon(p.coords, {
-          color: p.color,
-          weight: 1.6,
-          fillColor: p.color,
-          fillOpacity: 0.16
-        }).bindTooltip(p.name, { permanent: true, direction: 'center', className: 'poly-label' }).addTo(grpPolygons);
+        L.polygon(p.coords, { color: p.color, weight: 1.5, fillColor: p.color, fillOpacity: 0.14 })
+          .bindTooltip(p.name, { permanent: true, direction: 'center', className: 'poly-label' }).addTo(grpPolygons);
       });
 
       STOPS.forEach(st => {
         const icon = L.divIcon({
           className: '',
           html: `<div class="stop-pin" id="pin-${st.id}">${st.id}</div>`,
-          iconSize: [26, 26],
-          iconAnchor: [13, 13]
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
         });
         const mk = L.marker([st.lat, st.lng], { icon, zIndexOffset: 400 }).addTo(grpStops);
-        mk.bindTooltip(st.name, { direction: 'top', offset: [0, -12] });
+        mk.bindTooltip(st.name, { direction: 'top', offset: [0, -10] });
         mk.on('click', () => openStopInspector(st.id));
       });
 
@@ -961,78 +678,40 @@
         grpIsochrones.clearLayers();
         grpPromenade.clearLayers();
         grpRoute.clearLayers();
-        if (heatLayer) {
-          map.removeLayer(heatLayer);
-          heatLayer = null;
-        }
+        if (heatLayer) { map.removeLayer(heatLayer); heatLayer = null; }
 
         if (state.showIsochrones) {
           STOPS.forEach((st, idx) => {
             if (state.activeScenario === 1 && idx > 0 && idx < 5) return;
-            L.circle([st.lat, st.lng], {
-              radius: 350,
-              color: '#22d3ee',
-              weight: 1.2,
-              dashArray: '5, 5',
-              fillColor: '#06b6d4',
-              fillOpacity: 0.07
-            }).addTo(grpIsochrones);
+            L.circle([st.lat, st.lng], { radius: 350, color: '#22d3ee', weight: 1, dashArray: '5, 5', fillColor: '#06b6d4', fillOpacity: 0.05 }).addTo(grpIsochrones);
           });
         }
 
         if (state.activeScenario === 2 && state.showPromenade) {
-          L.polyline(PROMENADE_PATH, {
-            color: '#84cc16',
-            weight: 12,
-            opacity: 0.25
-          }).addTo(grpPromenade);
-          L.polyline(PROMENADE_PATH, {
-            color: '#84cc16',
-            weight: 4.5,
-            opacity: 0.95
-          }).bindTooltip('Andador Peatonal (Promenade) · Libre de autos').addTo(grpPromenade);
+          L.polyline(PROMENADE_PATH, { color: '#84cc16', weight: 11, opacity: 0.22 }).addTo(grpPromenade);
+          L.polyline(PROMENADE_PATH, { color: '#84cc16', weight: 4, opacity: 0.95 }).addTo(grpPromenade);
         } else if (state.activeScenario === 1) {
-          L.polyline(PROMENADE_PATH, {
-            color: '#64748b',
-            weight: 4,
-            opacity: 0.65
-          }).addTo(grpPromenade);
+          L.polyline(PROMENADE_PATH, { color: '#71717a', weight: 3.5, opacity: 0.6 }).addTo(grpPromenade);
         }
 
         if (state.activeScenario === 2) {
-          L.polyline(LEOBUS_WAYPOINTS, {
-            color: '#06b6d4',
-            weight: 10,
-            opacity: 0.22
-          }).addTo(grpRoute);
-          L.polyline(LEOBUS_WAYPOINTS, {
-            color: '#22d3ee',
-            weight: 3.5,
-            dashArray: '8, 5',
-            opacity: 0.95
-          }).bindTooltip('Circuito Leobus (6.65 km) · Par Vial Bidireccional').addTo(grpRoute);
+          L.polyline(LEOBUS_WAYPOINTS, { color: '#06b6d4', weight: 9, opacity: 0.2 }).addTo(grpRoute);
+          L.polyline(LEOBUS_WAYPOINTS, { color: '#22d3ee', weight: 3.2, dashArray: '8, 5', opacity: 0.95 }).addTo(grpRoute);
         }
 
         if (state.showHeatmap && typeof L.heatLayer === 'function') {
           const pts = HEATMAP_HOTSPOTS.map(h => {
-            const intensity = state.activeScenario === 2
-              ? (h.isCentral ? 0.08 : h.baseIntensity * 0.48)
-              : h.baseIntensity;
+            const intensity = state.activeScenario === 2 ? (h.isCentral ? 0.08 : h.baseIntensity * 0.48) : h.baseIntensity;
             return [h.lat, h.lng, intensity];
           }).filter(p => p[2] > 0.12);
 
           heatLayer = L.heatLayer(pts, {
-            radius: 38,
-            blur: 25,
-            maxZoom: 17,
+            radius: 36, blur: 24, maxZoom: 17,
             gradient: { 0.2: '#38bdf8', 0.55: '#f59e0b', 0.85: '#f43f5e' }
           }).addTo(map);
         }
       }
 
-      // -----------------------------------------------------------------------
-      // 6. FLOATING STOP INSPECTOR (LIVE OCCUPANCY & LOS)
-      // -----------------------------------------------------------------------
       function openStopInspector(stopId) {
         const stop = STOPS.find(s => s.id === stopId);
         if (!stop) return;
@@ -1043,16 +722,11 @@
           if (el) el.classList.toggle('selected', s.id === stopId);
         });
 
-        const typeMap = {
-          transit: 'NODO INTERMODAL',
-          cultural: 'POLO CULTURAL',
-          stadium: 'RECINTO EVENTOS',
-          campus: 'CAMPUS UNIVERSITARIO'
-        };
-        document.getElementById('insp-type').textContent = typeMap[stop.type] || 'PARADA';
+        const typeMap = { transit: 'INTERMODAL', cultural: 'CULTURAL', stadium: 'ESTADIO', campus: 'CAMPUS' };
+        document.getElementById('insp-type').textContent = typeMap[stop.type] || 'NODO';
         document.getElementById('insp-name').textContent = stop.name;
         document.getElementById('insp-desc').textContent = stop.desc;
-        document.getElementById('insp-coords').textContent = `Lat: ${stop.lat.toFixed(5)} · Lng: ${stop.lng.toFixed(5)}`;
+        document.getElementById('insp-coords').textContent = `${stop.lat.toFixed(4)}, ${stop.lng.toFixed(4)}`;
 
         const qData = stopQueues[stopId] || { waiting: 0, denied: 0, avgWaitMin: 0 };
         const prof = OD_PROFILE[stopId] || { role: 'Mixto' };
@@ -1065,16 +739,16 @@
         const losEl = document.getElementById('insp-los');
         if (state.activeScenario === 1) {
           losEl.textContent = 'Sin servicio';
-          losEl.className = 'font-mono font-bold text-slate-400 text-xs';
+          losEl.className = 'font-mono font-bold text-zinc-400 text-[10px]';
         } else if (qData.avgWaitMin <= 3.5 && qData.denied <= 2) {
-          losEl.textContent = 'A · Fluido (<3.5 min)';
-          losEl.className = 'font-mono font-bold text-emerald-400 text-xs';
+          losEl.textContent = 'A · Fluido';
+          losEl.className = 'font-mono font-bold text-emerald-400 text-[10px]';
         } else if (qData.avgWaitMin <= 7.0) {
-          losEl.textContent = 'D · Saturación Media';
-          losEl.className = 'font-mono font-bold text-amber-400 text-xs';
+          losEl.textContent = 'D · Medio';
+          losEl.className = 'font-mono font-bold text-amber-400 text-[10px]';
         } else {
-          losEl.textContent = 'F · Paradoja / Rezagos';
-          losEl.className = 'font-mono font-bold text-rose-400 text-xs';
+          losEl.textContent = 'F · Saturado';
+          losEl.className = 'font-mono font-bold text-rose-400 text-[10px]';
         }
 
         document.getElementById('stop-inspector').classList.remove('hidden');
@@ -1089,9 +763,6 @@
         document.getElementById('stop-inspector').classList.add('hidden');
       });
 
-      // -----------------------------------------------------------------------
-      // 7. REAL-TIME OPERATIONAL ABM ENGINE (O-D MATRIX, QUEUES, DWELL TIME, CAPACITY 35 & BUNCHING)
-      // -----------------------------------------------------------------------
       let shuttles = [];
       let cars = [];
       let pedestrians = [];
@@ -1101,12 +772,12 @@
       let totalLiveBoarded = 0;
 
       const OD_PROFILE = {
-        P1: { genWeight: 0.34, alightRatio: 0.12, role: 'Generador 34%' },
-        P6: { genWeight: 0.30, alightRatio: 0.15, role: 'Generador 30%' },
-        P2: { genWeight: 0.14, alightRatio: 0.18, role: 'Mixto 14%/18%' },
-        P3: { genWeight: 0.08, alightRatio: 0.10, role: 'Mixto 8%/10%' },
-        P4: { genWeight: 0.07, alightRatio: 0.20, role: 'Atractor 20%' },
-        P5: { genWeight: 0.07, alightRatio: 0.25, role: 'Atractor 25%' }
+        P1: { genWeight: 0.34, alightRatio: 0.12, role: 'Gen. 34%' },
+        P6: { genWeight: 0.30, alightRatio: 0.15, role: 'Gen. 30%' },
+        P2: { genWeight: 0.14, alightRatio: 0.18, role: 'Mixto' },
+        P3: { genWeight: 0.08, alightRatio: 0.10, role: 'Mixto' },
+        P4: { genWeight: 0.07, alightRatio: 0.20, role: 'Atr. 20%' },
+        P5: { genWeight: 0.07, alightRatio: 0.25, role: 'Atr. 25%' }
       };
 
       function buildPathMeta(coords) {
@@ -1126,9 +797,7 @@
         const target = clamped * meta.total;
         const { coords, cumDist } = meta;
         let idx = 0;
-        while (idx < cumDist.length - 2 && cumDist[idx + 1] < target) {
-          idx++;
-        }
+        while (idx < cumDist.length - 2 && cumDist[idx + 1] < target) idx++;
         const segLen = (cumDist[idx + 1] - cumDist[idx]) || 1;
         const localT = (target - cumDist[idx]) / segLen;
         const p0 = coords[idx], p1 = coords[idx + 1];
@@ -1168,17 +837,12 @@
 
       function computeStopProgresses(meta) {
         return STOPS.map(st => {
-          let bestT = 0;
-          let bestDist = Infinity;
-          const samples = 400;
-          for (let s = 0; s < samples; s++) {
-            const t = s / samples;
+          let bestT = 0, bestDist = Infinity;
+          for (let s = 0; s < 400; s++) {
+            const t = s / 400;
             const pt = samplePath(meta, t);
             const d = Math.hypot(pt[0] - st.lat, (pt[1] - st.lng) * 0.935);
-            if (d < bestDist) {
-              bestDist = d;
-              bestT = t;
-            }
+            if (d < bestDist) { bestDist = d; bestT = t; }
           }
           return { id: st.id, t: bestT };
         });
@@ -1196,9 +860,7 @@
         const demandScale = state.demand / 4500;
         STOPS.forEach(st => {
           const prof = OD_PROFILE[st.id] || { genWeight: 0.16 };
-          const initWaiting = state.activeScenario === 1
-            ? 0
-            : Math.max(2, Math.round(prof.genWeight * 48 * demandScale));
+          const initWaiting = state.activeScenario === 1 ? 0 : Math.max(2, Math.round(prof.genWeight * 48 * demandScale));
           stopQueues[st.id] = {
             waiting: initWaiting,
             denied: 0,
@@ -1225,13 +887,8 @@
           const loopIdx = i % carLoopMetas.length;
           const meta = carLoopMetas[loopIdx];
           const t0 = Math.random();
-          const pos = samplePath(meta, t0);
-          const mk = L.circleMarker(pos, {
-            radius: 4,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#f43f5e',
-            fillOpacity: 0.95
+          const mk = L.circleMarker(samplePath(meta, t0), {
+            radius: 3.8, color: '#ffffff', weight: 1, fillColor: '#f43f5e', fillOpacity: 0.95
           }).addTo(grpAgents);
           cars.push({ mk, loopIdx, meta, t: t0, speed: 0.0011 + Math.random() * 0.0007 });
         }
@@ -1241,19 +898,13 @@
         for (let i = 0; i < nPeds; i++) {
           const isMultimodal = state.activeScenario === 2 && (i % 2 === 0);
           const isWaiting = state.activeScenario === 2 && (i % 7 === 0);
-          const fill = isWaiting ? '#facc15' : (isMultimodal ? '#34d399' : '#f8fafc');
+          const fill = isWaiting ? '#facc15' : (isMultimodal ? '#34d399' : '#f4f4f5');
 
           if (isWaiting) {
             const stop = STOPS[i % STOPS.length];
             const angle = (i * 1.37) % (Math.PI * 2);
-            const lat = stop.lat + Math.sin(angle) * 0.00012;
-            const lng = stop.lng + Math.cos(angle) * 0.00014;
-            const mk = L.circleMarker([lat, lng], {
-              radius: 3.6,
-              color: fill,
-              weight: 0,
-              fillColor: fill,
-              fillOpacity: 0.95
+            const mk = L.circleMarker([stop.lat + Math.sin(angle) * 0.00012, stop.lng + Math.cos(angle) * 0.00014], {
+              radius: 3.4, color: fill, weight: 0, fillColor: fill, fillOpacity: 0.95
             }).addTo(grpAgents);
             pedestrians.push({ mk, phase: 'waiting', stopId: stop.id });
           } else {
@@ -1263,26 +914,15 @@
             const toNode = forward ? edge[1] : edge[0];
             const segMeta = PED_SEG_META[`${fromNode}->${toNode}`];
             const t0 = Math.random();
-            const targetStopNode = stopNodeIds[(i + 2) % stopNodeIds.length];
-
             const mk = L.circleMarker(samplePath(segMeta, t0), {
-              radius: 2.8,
-              color: fill,
-              weight: 0,
-              fillColor: fill,
-              fillOpacity: 0.92
+              radius: 2.6, color: fill, weight: 0, fillColor: fill, fillOpacity: 0.9
             }).addTo(grpAgents);
 
             pedestrians.push({
-              mk,
-              phase: 'wandering',
-              wanderEdgesLeft: 1 + (i % 3),
-              fromNode,
-              toNode,
-              segMeta,
-              t: t0,
+              mk, phase: 'wandering', wanderEdgesLeft: 1 + (i % 3),
+              fromNode, toNode, segMeta, t: t0,
               speed: 0.0022 + Math.random() * 0.0014,
-              targetStopNode,
+              targetStopNode: stopNodeIds[(i + 2) % stopNodeIds.length],
               routeQueue: []
             });
           }
@@ -1291,113 +931,192 @@
         const nUnits = state.activeScenario === 1 ? 0 : state.units;
         for (let i = 0; i < nUnits; i++) {
           const prog = i / Math.max(1, nUnits);
-          const pos = samplePath(leobusMeta, prog);
           const occ = Math.min(state.capacity, Math.floor(8 + Math.random() * 14));
           const icon = L.divIcon({
             className: '',
             html: `<div class="bus-badge" id="bus-lbl-${i}">LB <span>${occ}/${state.capacity}</span></div>`,
-            iconSize: [52, 18],
-            iconAnchor: [26, 9]
+            iconSize: [50, 17],
+            iconAnchor: [25, 8]
           });
-          const mk = L.marker(pos, { icon, zIndexOffset: 600 }).addTo(grpAgents);
-          shuttles.push({
-            id: i,
-            mk,
-            progress: prog,
-            passengers: occ,
-            dwellTimer: 0,
-            lastStopId: null,
-            baseSpeed: 0.00145
-          });
+          const mk = L.marker(samplePath(leobusMeta, prog), { icon, zIndexOffset: 600 }).addTo(grpAgents);
+          shuttles.push({ id: i, mk, progress: prog, passengers: occ, dwellTimer: 0, lastStopId: null, baseSpeed: 0.00145 });
         }
       }
 
       // -----------------------------------------------------------------------
-      // 8. CALIBRATED GAMA KPI ENGINE & LARGE RADIAL DIAGRAM (RADAR SVG)
+      // DIAGRAMA RADIAL INTERACTIVO Y AMPLIADO
       // -----------------------------------------------------------------------
       let latestCalculatedKPIs = { k1: 18.4, k2: 2076, k3: 1137, k4: 86.8, k5: -811.7, conflicts: 2019 };
+      let currentRadarSnapshot = null;
+
+      function normalizeScores(k1, k2, k3, conflicts, k5NetCo2) {
+        return [
+          Math.max(0.15, Math.min(1.0, (26.0 - k1) / 10.0)),
+          Math.max(0.08, Math.min(1.0, k2 / 2300.0)),
+          Math.max(0.08, Math.min(1.0, k3 / 1500.0)),
+          Math.max(0.15, Math.min(1.0, (5000.0 - conflicts) / 3400.0)),
+          Math.max(0.08, Math.min(1.0, Math.max(0, -k5NetCo2) / 950.0))
+        ];
+      }
+
+      function showRadarAxisTooltip(idx) {
+        if (!currentRadarSnapshot) return;
+        const { p1, p2a, activeMetrics, polyActive } = currentRadarSnapshot;
+        const defs = [
+          {
+            title: 'Rapidez Puerta-Puerta',
+            base: `${p1.kpi1.toFixed(1)} min`,
+            sc2a: `${p2a.kpi1.toFixed(1)} min`,
+            act: `${activeMetrics.k1.toFixed(1)} min`
+          },
+          {
+            title: 'Demanda Capturada (Leobus)',
+            base: `${p1.kpi2.toLocaleString('es-MX')} pax`,
+            sc2a: `${p2a.kpi2.toLocaleString('es-MX')} pax`,
+            act: `${activeMetrics.k2.toLocaleString('es-MX')} pax`
+          },
+          {
+            title: 'Viajes en Auto Evitados',
+            base: `${p1.kpi3.toLocaleString('es-MX')} viajes`,
+            sc2a: `${p2a.kpi3.toLocaleString('es-MX')} viajes`,
+            act: `${activeMetrics.k3.toLocaleString('es-MX')} viajes`
+          },
+          {
+            title: 'Seguridad Vial (Menor Conflictividad)',
+            base: `${Math.round(p1.conflicts).toLocaleString('es-MX')} conf.`,
+            sc2a: `${Math.round(p2a.conflicts).toLocaleString('es-MX')} conf.`,
+            act: `${Math.round(activeMetrics.conflicts).toLocaleString('es-MX')} conf.`
+          },
+          {
+            title: 'Balance Neto CO₂e (Ventana Pico)',
+            base: `${p1.kpi5.toFixed(1)} kg`,
+            sc2a: `${p2a.kpi5.toFixed(1)} kg`,
+            act: `${activeMetrics.k5 > 0 ? '+' : ''}${activeMetrics.k5.toFixed(1)} kg`
+          }
+        ];
+        const info = defs[idx];
+        if (!info) return;
+        document.getElementById('rt-title').textContent = info.title;
+        document.getElementById('rt-score').textContent = `Score: ${Math.round(polyActive[idx] * 100)}/100`;
+        document.getElementById('rt-base').textContent = info.base;
+        document.getElementById('rt-2a').textContent = info.sc2a;
+        document.getElementById('rt-act').textContent = info.act;
+        document.getElementById('radar-tooltip').classList.remove('hidden');
+      }
+
+      function hideRadarAxisTooltip() {
+        document.getElementById('radar-tooltip').classList.add('hidden');
+      }
 
       function renderRadarChart(activeMetrics) {
         const svg = document.getElementById('radar-svg');
-        const cx = 270, cy = 190, maxR = 132;
+        const cx = 270, cy = 208, maxR = 156;
         const axes = [
-          { label: 'Rapidez Puerta-Puerta', angle: -Math.PI / 2 },
-          { label: 'Demanda Capturada',     angle: -Math.PI / 2 + (2 * Math.PI) / 5 },
-          { label: 'Autos Evitados',        angle: -Math.PI / 2 + (4 * Math.PI) / 5 },
-          { label: 'Seguridad Vial',        angle: -Math.PI / 2 + (6 * Math.PI) / 5 },
-          { label: 'Ahorro CO₂e',           angle: -Math.PI / 2 + (8 * Math.PI) / 5 }
+          { label: 'Rapidez', angle: -Math.PI / 2 },
+          { label: 'Demanda', angle: -Math.PI / 2 + (2 * Math.PI) / 5 },
+          { label: 'Autos Evitados', angle: -Math.PI / 2 + (4 * Math.PI) / 5 },
+          { label: 'Seguridad Vial', angle: -Math.PI / 2 + (6 * Math.PI) / 5 },
+          { label: 'Ahorro CO₂e', angle: -Math.PI / 2 + (8 * Math.PI) / 5 }
         ];
-
-        function normalize(k1, k2, k3, conflicts, k5NetCo2) {
-          const speedScore   = Math.max(0.15, Math.min(1.0, (26.0 - k1) / 10.0));
-          const demandScore  = Math.max(0.08, Math.min(1.0, k2 / 2300.0));
-          const carScore     = Math.max(0.08, Math.min(1.0, k3 / 1500.0));
-          const safetyScore  = Math.max(0.15, Math.min(1.0, (5000.0 - conflicts) / 3400.0));
-          const co2Saved     = Math.max(0, -k5NetCo2);
-          const co2Score     = Math.max(0.08, Math.min(1.0, co2Saved / 950.0));
-          return [speedScore, demandScore, carScore, safetyScore, co2Score];
-        }
 
         const p1 = GAMA_PRESETS['1'].kpis;
         const p2a = GAMA_PRESETS['2A'].kpis;
-        const polyEsc1   = normalize(p1.kpi1, p1.kpi2, p1.kpi3, p1.conflicts, p1.kpi5);
-        const polyEsc2A  = normalize(p2a.kpi1, p2a.kpi2, p2a.kpi3, p2a.conflicts, p2a.kpi5);
-        const polyActive = normalize(
-          activeMetrics.k1,
-          activeMetrics.k2,
-          activeMetrics.k3,
-          activeMetrics.conflicts,
-          activeMetrics.k5
-        );
+        const polyEsc1 = normalizeScores(p1.kpi1, p1.kpi2, p1.kpi3, p1.conflicts, p1.kpi5);
+        const polyEsc2A = normalizeScores(p2a.kpi1, p2a.kpi2, p2a.kpi3, p2a.conflicts, p2a.kpi5);
+        const polyActive = normalizeScores(activeMetrics.k1, activeMetrics.k2, activeMetrics.k3, activeMetrics.conflicts, activeMetrics.k5);
+
+        currentRadarSnapshot = { p1, p2a, activeMetrics, polyActive };
+
+        const compositeBase = Math.round((polyEsc1.reduce((a, b) => a + b, 0) / 5) * 100);
+        const compositeAct = Math.round((polyActive.reduce((a, b) => a + b, 0) / 5) * 100);
+        const deltaComposite = compositeAct - compositeBase;
+        const badgeEl = document.getElementById('radar-composite-badge');
+        if (badgeEl) {
+          badgeEl.textContent = state.activeScenario === 1
+            ? `Índice Base: ${compositeAct}/100`
+            : `Índice: ${compositeAct}/100 (${deltaComposite >= 0 ? '+' : ''}${deltaComposite} vs Base)`;
+        }
 
         function buildPolygonPoints(scores) {
           return scores.map((val, idx) => {
             const r = val * maxR;
-            const x = cx + r * Math.cos(axes[idx].angle);
-            const y = cy + r * Math.sin(axes[idx].angle);
-            return `${x.toFixed(1)},${y.toFixed(1)}`;
+            return `${(cx + r * Math.cos(axes[idx].angle)).toFixed(1)},${(cy + r * Math.sin(axes[idx].angle)).toFixed(1)}`;
           }).join(' ');
         }
 
         let html = '';
-
         [0.25, 0.5, 0.75, 1.0].forEach((level, lIdx) => {
-          const pts = axes.map(ax => {
-            const r = level * maxR;
-            return `${(cx + r * Math.cos(ax.angle)).toFixed(1)},${(cy + r * Math.sin(ax.angle)).toFixed(1)}`;
-          }).join(' ');
-          html += `<polygon points="${pts}" fill="none" stroke="${lIdx === 3 ? '#334155' : '#1e293b'}" stroke-width="${lIdx === 3 ? '1.5' : '1.1'}" />`;
+          const pts = axes.map(ax => `${(cx + level * maxR * Math.cos(ax.angle)).toFixed(1)},${(cy + level * maxR * Math.sin(ax.angle)).toFixed(1)}`).join(' ');
+          html += `<polygon points="${pts}" fill="none" stroke="${lIdx === 3 ? '#2e3340' : '#1b1e26'}" stroke-width="${lIdx === 3 ? '1.6' : '1.1'}" />`;
           const tickY = cy - level * maxR;
-          html += `<text x="${cx + 5}" y="${tickY + 3}" fill="#64748b" font-size="10" font-family="JetBrains Mono, monospace">${Math.round(level * 100)}</text>`;
+          html += `<text x="${cx + 5}" y="${tickY + 3}" fill="#71717a" font-size="10" font-family="JetBrains Mono, monospace">${Math.round(level * 100)}</text>`;
         });
 
-        axes.forEach(ax => {
+        axes.forEach((ax, idx) => {
           const x2 = cx + maxR * Math.cos(ax.angle);
           const y2 = cy + maxR * Math.sin(ax.angle);
-          html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e293b" stroke-width="1.2" />`;
+          html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1b1e26" stroke-width="1.3" />`;
 
-          const lx = cx + (maxR + 20) * Math.cos(ax.angle);
-          const ly = cy + (maxR + 18) * Math.sin(ax.angle);
+          const lx = cx + (maxR + 22) * Math.cos(ax.angle);
+          const ly = cy + (maxR + 20) * Math.sin(ax.angle);
           let anchor = 'middle';
           if (Math.cos(ax.angle) > 0.25) anchor = 'start';
           else if (Math.cos(ax.angle) < -0.25) anchor = 'end';
 
-          html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#e2e8f0" font-size="12" font-family="Inter, sans-serif" font-weight="700" text-anchor="${anchor}" dominant-baseline="middle">${ax.label}</text>`;
+          const axisScore = Math.round(polyActive[idx] * 100);
+          html += `<text data-axis="${idx}" class="radar-hover-target cursor-pointer" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#f4f4f5" font-size="12.5" font-family="Inter, sans-serif" font-weight="700" text-anchor="${anchor}" dominant-baseline="middle">${ax.label} <tspan fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11">(${axisScore})</tspan></text>`;
         });
 
-        html += `<polygon points="${buildPolygonPoints(polyEsc1)}" fill="rgba(148, 163, 184, 0.14)" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,4" />`;
-        html += `<polygon points="${buildPolygonPoints(polyEsc2A)}" fill="rgba(251, 191, 36, 0.14)" stroke="#fbbf24" stroke-width="1.6" />`;
-        html += `<polygon points="${buildPolygonPoints(polyActive)}" fill="rgba(6, 182, 212, 0.28)" stroke="#22d3ee" stroke-width="3" />`;
+        if (state.radarShow1) {
+          html += `<polygon points="${buildPolygonPoints(polyEsc1)}" fill="rgba(161, 161, 170, 0.14)" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="4,4" />`;
+        }
+        if (state.radarShow2A) {
+          html += `<polygon points="${buildPolygonPoints(polyEsc2A)}" fill="rgba(251, 191, 36, 0.14)" stroke="#fbbf24" stroke-width="1.8" />`;
+        }
+        if (state.radarShowAct) {
+          html += `<polygon points="${buildPolygonPoints(polyActive)}" fill="rgba(6, 182, 212, 0.28)" stroke="#22d3ee" stroke-width="3.2" />`;
+          polyActive.forEach((val, idx) => {
+            const r = val * maxR;
+            const vx = (cx + r * Math.cos(axes[idx].angle)).toFixed(1);
+            const vy = (cy + r * Math.sin(axes[idx].angle)).toFixed(1);
+            html += `<circle data-axis="${idx}" class="radar-hover-target cursor-pointer" cx="${vx}" cy="${vy}" r="5.5" fill="#22d3ee" stroke="#040507" stroke-width="2" />`;
+          });
+        }
 
-        polyActive.forEach((val, idx) => {
-          const r = val * maxR;
-          const vx = cx + r * Math.cos(axes[idx].angle);
-          const vy = cy + r * Math.sin(axes[idx].angle);
-          html += `<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.8" fill="#22d3ee" stroke="#070b14" stroke-width="2" />`;
+        axes.forEach((ax, idx) => {
+          const hx = (cx + (maxR * 0.72) * Math.cos(ax.angle)).toFixed(1);
+          const hy = (cy + (maxR * 0.72) * Math.sin(ax.angle)).toFixed(1);
+          html += `<circle data-axis="${idx}" class="radar-hover-target cursor-pointer" cx="${hx}" cy="${hy}" r="28" fill="transparent" />`;
         });
 
         svg.innerHTML = html;
+
+        svg.querySelectorAll('.radar-hover-target').forEach(el => {
+          const idx = parseInt(el.getAttribute('data-axis'), 10);
+          el.addEventListener('mouseenter', () => showRadarAxisTooltip(idx));
+          el.addEventListener('mouseleave', hideRadarAxisTooltip);
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showRadarAxisTooltip(idx);
+          });
+        });
       }
+
+      document.getElementById('toggle-radar-1').addEventListener('click', (e) => {
+        state.radarShow1 = !state.radarShow1;
+        e.currentTarget.style.opacity = state.radarShow1 ? '1' : '0.4';
+        if (currentRadarSnapshot) renderRadarChart(currentRadarSnapshot.activeMetrics);
+      });
+      document.getElementById('toggle-radar-2a').addEventListener('click', (e) => {
+        state.radarShow2A = !state.radarShow2A;
+        e.currentTarget.style.opacity = state.radarShow2A ? '1' : '0.4';
+        if (currentRadarSnapshot) renderRadarChart(currentRadarSnapshot.activeMetrics);
+      });
+      document.getElementById('toggle-radar-act').addEventListener('click', (e) => {
+        state.radarShowAct = !state.radarShowAct;
+        e.currentTarget.style.opacity = state.radarShowAct ? '1' : '0.4';
+        if (currentRadarSnapshot) renderRadarChart(currentRadarSnapshot.activeMetrics);
+      });
 
       function recalculateAndRenderKPIs() {
         const units = state.activeScenario === 1 ? 0 : state.units;
@@ -1422,16 +1141,12 @@
         const b2b = GAMA_PRESETS['2B'].kpis;
 
         if (state.activeScenario === 1) {
-          k1 = b1.kpi1;
-          k1_sd = b1.kpi1_sd || 0.2;
-          k2 = 0;
-          k2_sd = 0;
-          k3 = 0;
-          k4 = b1.kpi4;
-          k5 = b1.kpi5 || 0.0;
+          k1 = b1.kpi1; k1_sd = b1.kpi1_sd || 0.2;
+          k2 = 0; k2_sd = 0; k3 = 0;
+          k4 = b1.kpi4; k5 = b1.kpi5 || 0.0;
           conflicts = Math.round(b1.conflicts * demandScale);
           conflicts_sd = Math.round((b1.conflicts_sd || 667) * demandScale);
-          document.getElementById('radar-active-label').textContent = 'Esc. 1 Activo (Base)';
+          document.getElementById('radar-active-label').textContent = 'Esc. 1';
         } else {
           const eff = Math.min(1.0, Math.pow(units / 12.0, 1.25));
           k1 = Number((24.8 - 6.4 * Math.min(1.15, units / 12.0) + queuePenaltyMin * 0.25).toFixed(1));
@@ -1443,9 +1158,7 @@
             k1_sd = b2b.kpi1_sd || 0.3;
           }
 
-          const baseK2 = units === (GAMA_PRESETS['2A'].units || 6)
-            ? b2a.kpi2
-            : (units === (GAMA_PRESETS['2B'].units || 12) ? b2b.kpi2 : Math.round(2250 * eff));
+          const baseK2 = units === (GAMA_PRESETS['2A'].units || 6) ? b2a.kpi2 : (units === (GAMA_PRESETS['2B'].units || 12) ? b2b.kpi2 : Math.round(2250 * eff));
           k2 = Math.round(baseK2 * demandScale);
           k2_sd = Math.round((units === 6 ? (b2a.kpi2_sd || 43) : (b2b.kpi2_sd || 26)) * demandScale);
 
@@ -1459,58 +1172,51 @@
           if (state.isElectric) {
             k5 = Number((baseK5 * demandScale * (state.substitutionRate / refSubRate)).toFixed(1));
           } else {
-            const busLapsIn80Min = 80.0 / 11.9;
-            const totalBusKm = units * 6.65 * busLapsIn80Min;
-            const dieselPenalty = totalBusKm * 0.82;
-            k5 = Number((baseK5 * demandScale * (state.substitutionRate / refSubRate) + dieselPenalty).toFixed(1));
+            const totalBusKm = units * 6.65 * (80.0 / 11.9);
+            k5 = Number((baseK5 * demandScale * (state.substitutionRate / refSubRate) + totalBusKm * 0.82).toFixed(1));
           }
 
-          const baseConf = units === (GAMA_PRESETS['2A'].units || 6)
-            ? b2a.conflicts
-            : (units === (GAMA_PRESETS['2B'].units || 12) ? b2b.conflicts : Math.max(1780, Math.round(3100 - units * 90)));
+          const baseConf = units === (GAMA_PRESETS['2A'].units || 6) ? b2a.conflicts : (units === (GAMA_PRESETS['2B'].units || 12) ? b2b.conflicts : Math.max(1780, Math.round(3100 - units * 90)));
           conflicts = Math.round(baseConf * demandScale);
           conflicts_sd = Math.round((units === 6 ? (b2a.conflicts_sd || 429) : (b2b.conflicts_sd || 362)) * demandScale);
-          document.getElementById('radar-active-label').textContent = `Esc. 2 Activo (${units} uds)`;
+          document.getElementById('radar-active-label').textContent = `Esc. 2 (${units} uds)`;
         }
 
         latestCalculatedKPIs = { k1, k2, k3, k4, k5, conflicts, totalQueue, totalDenied };
 
-        document.getElementById('kpi1-val').innerHTML = `${k1.toFixed(1)} <span class="text-[11px] font-normal text-slate-400">±${k1_sd.toFixed(1)}</span>`;
+        document.getElementById('kpi1-val').innerHTML = `${k1.toFixed(1)} <span class="text-[10px] font-normal text-zinc-400">±${k1_sd.toFixed(1)}</span>`;
         const diffTime = (k1 - b1.kpi1).toFixed(1);
         const k1DeltaEl = document.getElementById('kpi1-delta');
         if (state.activeScenario === 1) {
-          k1DeltaEl.textContent = `Referencia base (n=10 runs)`;
-          k1DeltaEl.className = 'text-[10.5px] font-mono text-slate-400 mt-0.5';
+          k1DeltaEl.textContent = 'Referencia';
+          k1DeltaEl.className = 'text-[10px] font-mono text-zinc-500';
         } else {
-          k1DeltaEl.textContent = `${diffTime >= 0 ? '+' : ''}${diffTime} min vs Base (${b1.kpi1.toFixed(1)}m)`;
-          k1DeltaEl.className = `text-[10.5px] font-mono mt-0.5 ${k1 > b1.kpi1 ? 'text-amber-400' : 'text-emerald-400'}`;
+          k1DeltaEl.textContent = `${diffTime >= 0 ? '+' : ''}${diffTime} min vs Base`;
+          k1DeltaEl.className = `text-[10px] font-mono ${k1 > b1.kpi1 ? 'text-amber-400' : 'text-emerald-400'}`;
         }
 
-        document.getElementById('kpi2-val').innerHTML = `${k2.toLocaleString('es-MX')} <span class="text-[11px] font-normal text-slate-400">±${k2_sd}</span>`;
-        const capturePct = ((k2 / state.demand) * 100).toFixed(1);
-        document.getElementById('kpi2-delta').textContent = `${capturePct}% captura demanda`;
+        document.getElementById('kpi2-val').innerHTML = `${k2.toLocaleString('es-MX')} <span class="text-[10px] font-normal text-zinc-400">±${k2_sd}</span>`;
+        document.getElementById('kpi2-delta').textContent = `${((k2 / state.demand) * 100).toFixed(1)}% demanda`;
 
         document.getElementById('kpi3-val').textContent = k3.toLocaleString('es-MX');
-        document.getElementById('kpi3-delta').textContent = state.activeScenario === 1 ? 'Sin sustitución modal' : `Sustitución ${Math.round(state.substitutionRate * 100)}%`;
+        document.getElementById('kpi3-delta').textContent = state.activeScenario === 1 ? 'Sin servicio' : `${Math.round(state.substitutionRate * 100)}% tasa`;
 
         document.getElementById('kpi4-val').textContent = `${k4.toFixed(1)}%`;
 
         const k5ValEl = document.getElementById('kpi5-val');
-        const signStr = k5 > 0 ? '+' : '';
-        k5ValEl.innerHTML = `${signStr}${k5.toFixed(1)} <span class="text-xs font-normal text-emerald-200">kg</span>`;
-        k5ValEl.className = `text-lg sm:text-xl font-mono font-extrabold mt-0.5 ${k5 > 0 ? 'text-rose-400' : (k5 === 0 ? 'text-slate-300' : 'text-emerald-400')}`;
-        document.getElementById('kpi5-fleet-tag').textContent = state.isElectric ? 'ELÉCTRICA' : 'DIÉSEL/GNC';
+        k5ValEl.innerHTML = `${k5 > 0 ? '+' : ''}${k5.toFixed(1)} <span class="text-xs font-normal text-emerald-200">kg</span>`;
+        k5ValEl.className = `text-base font-mono font-extrabold ${k5 > 0 ? 'text-rose-400' : (k5 === 0 ? 'text-zinc-300' : 'text-emerald-400')}`;
+        document.getElementById('kpi5-fleet-tag').textContent = state.isElectric ? 'ELÉCTRICA' : 'DIÉSEL';
 
-        document.getElementById('conflicts-val').innerHTML = `${conflicts.toLocaleString('es-MX')} <span class="text-[11px] font-normal text-slate-400">±${conflicts_sd}</span>`;
+        document.getElementById('conflicts-val').innerHTML = `${conflicts.toLocaleString('es-MX')} <span class="text-[10px] font-normal text-zinc-400">±${conflicts_sd}</span>`;
         const confDeltaEl = document.getElementById('conflicts-delta');
         if (state.activeScenario === 1) {
-          confDeltaEl.textContent = 'Riesgo base (n=10 runs)';
-          confDeltaEl.className = 'text-[10.5px] font-mono font-bold text-rose-400 mt-0.5';
+          confDeltaEl.textContent = 'Referencia';
+          confDeltaEl.className = 'text-[10px] font-mono text-rose-400';
         } else {
           const baseRefConf = b1.conflicts * demandScale;
-          const pctDrop = (((conflicts - baseRefConf) / baseRefConf) * 100).toFixed(1);
-          confDeltaEl.textContent = `${pctDrop}% vs Base`;
-          confDeltaEl.className = 'text-[10.5px] font-mono font-bold text-emerald-400 mt-0.5';
+          confDeltaEl.textContent = `${(((conflicts - baseRefConf) / baseRefConf) * 100).toFixed(1)}% vs Base`;
+          confDeltaEl.className = 'text-[10px] font-mono font-bold text-emerald-400';
         }
 
         document.getElementById('op-queue-total').textContent = `${totalQueue} pax`;
@@ -1520,32 +1226,29 @@
         renderRadarChart({ k1, k2, k3, conflicts, k5 });
       }
 
-      // -----------------------------------------------------------------------
-      // 9. SCENARIO SWITCHING & REAL-TIME OPERATIONAL ABM LOOP
-      // -----------------------------------------------------------------------
       function setScenario(key) {
         state.scenarioKey = key;
 
         if (key === '1') {
           state.activeScenario = 1;
-          document.getElementById('map-scenario-title').textContent = 'ESCENARIO 1: BASE ACTUAL (SIN LEOBUS)';
+          document.getElementById('map-scenario-title').textContent = 'ESC. 1 · BASE ACTUAL';
         } else if (key === '2A') {
           state.activeScenario = 2;
           state.units = GAMA_PRESETS['2A'].units || 6;
           document.getElementById('slider-units').value = state.units;
-          document.getElementById('map-scenario-title').textContent = `ESCENARIO 2A: FLOTA SUBDIMENSIONADA (${state.units} UDS.)`;
+          document.getElementById('map-scenario-title').textContent = `ESC. 2A · FLOTA (${state.units} UDS.)`;
         } else {
           state.activeScenario = 2;
           state.units = GAMA_PRESETS['2B'].units || 12;
           document.getElementById('slider-units').value = state.units;
-          document.getElementById('map-scenario-title').textContent = `ESCENARIO 2B: CIRCUITO LEOBUS + ANDADOR (${state.units} UDS.)`;
+          document.getElementById('map-scenario-title').textContent = `ESC. 2B · LEOBUS + ANDADOR (${state.units} UDS.)`;
         }
 
         document.querySelectorAll('.scenario-btn').forEach(btn => {
           const isMatch = btn.getAttribute('data-scenario') === key;
           btn.className = isMatch
-            ? 'scenario-btn text-left p-3 rounded-xl border transition cursor-pointer bg-cyan-950/35 border-cyan-500/70 shadow-lg shadow-cyan-950/30'
-            : 'scenario-btn text-left p-3 rounded-xl border transition cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700';
+            ? 'scenario-btn text-left p-2.5 rounded-xl border transition cursor-pointer bg-[#0b181d] border-cyan-500/65'
+            : 'scenario-btn text-left p-2.5 rounded-xl border transition cursor-pointer bg-[#101319] border-[#1f232d] hover:border-zinc-700';
         });
 
         rebuildSpatialLayers();
@@ -1556,27 +1259,17 @@
       function evaluateBusBunching() {
         const bunchEl = document.getElementById('op-bunching-status');
         if (shuttles.length < 2) {
-          bunchEl.textContent = shuttles.length === 0 ? 'Sin flota' : '1 unidad';
-          bunchEl.className = 'text-slate-400';
+          bunchEl.textContent = shuttles.length === 0 ? 'Sin flota' : '1 ud';
+          bunchEl.className = 'text-zinc-400';
           return 'N/A';
         }
         const sorted = [...shuttles].map(b => b.progress).sort((a, b) => a - b);
-        const gaps = [];
-        for (let i = 0; i < sorted.length; i++) {
-          const next = i === sorted.length - 1 ? (sorted[0] + 1) : sorted[i + 1];
-          gaps.push(next - sorted[i]);
-        }
+        const gaps = sorted.map((val, i) => (i === sorted.length - 1 ? sorted[0] + 1 : sorted[i + 1]) - val);
         const mean = 1 / sorted.length;
-        const variance = gaps.reduce((acc, g) => acc + Math.pow(g - mean, 2), 0) / gaps.length;
-        const cv = Math.sqrt(variance) / mean;
+        const cv = Math.sqrt(gaps.reduce((acc, g) => acc + Math.pow(g - mean, 2), 0) / gaps.length) / mean;
 
-        if (cv > 0.35) {
-          bunchEl.textContent = `Bunching (CV ${cv.toFixed(2)})`;
-          bunchEl.className = 'text-amber-400';
-        } else {
-          bunchEl.textContent = `Estable (CV ${cv.toFixed(2)})`;
-          bunchEl.className = 'text-cyan-300';
-        }
+        bunchEl.textContent = `CV ${cv.toFixed(2)}`;
+        bunchEl.className = cv > 0.35 ? 'text-amber-400' : 'text-cyan-300';
         return cv.toFixed(2);
       }
 
@@ -1594,8 +1287,7 @@
           document.getElementById('sim-clock').textContent = `${hh}:${mm}:${ss}`;
 
           const targetComp = Math.round((GAMA_PRESETS[state.scenarioKey]?.kpis.completed || 4500) * (state.demand / 4500));
-          const currentComp = Math.min(targetComp, Math.floor((state.simSeconds / 5020) * targetComp));
-          document.getElementById('sim-completed').textContent = currentComp.toLocaleString('es-MX');
+          document.getElementById('sim-completed').textContent = Math.min(targetComp, Math.floor((state.simSeconds / 5020) * targetComp)).toLocaleString('es-MX');
 
           if (state.activeScenario === 2 && Math.random() < 0.28) {
             const demandFactor = state.demand / 4500;
@@ -1611,11 +1303,7 @@
           }
 
           shuttles.forEach(bus => {
-            if (bus.dwellTimer > 0) {
-              bus.dwellTimer -= dt;
-              return;
-            }
-
+            if (bus.dwellTimer > 0) { bus.dwellTimer -= dt; return; }
             const inTrafficZone = (bus.progress > 0.54 && bus.progress < 0.73);
             const trafficFactor = inTrafficZone ? (0.82 + Math.random() * 0.22) : (0.96 + Math.random() * 0.08);
             const prevProg = bus.progress;
@@ -1623,10 +1311,7 @@
             bus.mk.setLatLng(samplePath(leobusMeta, bus.progress));
 
             for (const st of stopStations) {
-              const crossed = prevProg <= bus.progress
-                ? (prevProg < st.t && bus.progress >= st.t)
-                : (prevProg < st.t || bus.progress >= st.t);
-
+              const crossed = prevProg <= bus.progress ? (prevProg < st.t && bus.progress >= st.t) : (prevProg < st.t || bus.progress >= st.t);
               if (crossed && bus.lastStopId !== st.id) {
                 bus.lastStopId = st.id;
                 const q = stopQueues[st.id];
@@ -1638,10 +1323,8 @@
 
                 let boarding = 0;
                 if (q && q.waiting > 0) {
-                  const freeSeats = Math.max(0, state.capacity - bus.passengers);
-                  boarding = Math.min(q.waiting, freeSeats);
+                  boarding = Math.min(q.waiting, Math.max(0, state.capacity - bus.passengers));
                   const leftBehind = q.waiting - boarding;
-
                   bus.passengers += boarding;
                   q.waiting = leftBehind;
                   q.boarded += boarding;
@@ -1657,7 +1340,6 @@
                 }
 
                 bus.dwellTimer = 0.28 + (alighting + boarding) * 0.025;
-
                 const lbl = document.getElementById(`bus-lbl-${bus.id}`);
                 if (lbl) {
                   lbl.innerHTML = `LB <span>${bus.passengers}/${state.capacity}</span>`;
@@ -1670,63 +1352,48 @@
 
           cars.forEach(car => {
             const meta = carLoopMetas[car.loopIdx] || car.meta;
-            car.t += car.speed;
-            if (car.t >= 1) {
-              car.t = 0;
-            }
+            car.t = (car.t + car.speed) % 1;
             car.mk.setLatLng(samplePath(meta, car.t));
           });
 
           pedestrians.forEach(p => {
             if (p.phase === 'waiting') return;
-
-            const stepT = p.speed / Math.max(0.0015, p.segMeta.total);
-            p.t += stepT * 0.0035;
-
+            p.t += (p.speed / Math.max(0.0015, p.segMeta.total)) * 0.0035;
             if (p.t >= 1) {
               p.t = 0;
               const arrivedNode = p.toNode;
-
               if (p.phase === 'wandering') {
                 p.wanderEdgesLeft -= 1;
                 if (p.wanderEdgesLeft > 0) {
                   const neighbors = (PED_ADJ[arrivedNode] || []).filter(n => n !== p.fromNode);
-                  const nextNode = neighbors.length > 0
-                    ? neighbors[Math.floor(Math.random() * neighbors.length)]
-                    : p.fromNode;
-                  p.fromNode = arrivedNode;
-                  p.toNode = nextNode;
+                  const nextNode = neighbors.length > 0 ? neighbors[Math.floor(Math.random() * neighbors.length)] : p.fromNode;
+                  p.fromNode = arrivedNode; p.toNode = nextNode;
                   p.segMeta = PED_SEG_META[`${p.fromNode}->${p.toNode}`];
                 } else {
                   p.phase = 'commuting';
                   p.routeQueue = findPedRoute(arrivedNode, p.targetStopNode);
                   if (p.routeQueue.length >= 2) {
-                    p.fromNode = p.routeQueue[0];
-                    p.toNode = p.routeQueue[1];
+                    p.fromNode = p.routeQueue[0]; p.toNode = p.routeQueue[1];
                     p.routeQueue.shift();
                     p.segMeta = PED_SEG_META[`${p.fromNode}->${p.toNode}`];
                   } else {
-                    p.phase = 'wandering';
-                    p.wanderEdgesLeft = 1 + Math.floor(Math.random() * 2);
+                    p.phase = 'wandering'; p.wanderEdgesLeft = 1 + Math.floor(Math.random() * 2);
                     const stops = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
                     p.targetStopNode = stops[Math.floor(Math.random() * stops.length)];
                   }
                 }
               } else if (p.phase === 'commuting') {
                 if (p.routeQueue.length >= 2) {
-                  p.fromNode = p.routeQueue[0];
-                  p.toNode = p.routeQueue[1];
+                  p.fromNode = p.routeQueue[0]; p.toNode = p.routeQueue[1];
                   p.routeQueue.shift();
                   p.segMeta = PED_SEG_META[`${p.fromNode}->${p.toNode}`];
                 } else {
-                  p.phase = 'wandering';
-                  p.wanderEdgesLeft = 1 + Math.floor(Math.random() * 2);
+                  p.phase = 'wandering'; p.wanderEdgesLeft = 1 + Math.floor(Math.random() * 2);
                   const stops = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
                   p.targetStopNode = stops[Math.floor(Math.random() * stops.length)];
                 }
               }
             }
-
             p.mk.setLatLng(samplePath(p.segMeta, p.t));
           });
 
@@ -1736,37 +1403,28 @@
             const cvStr = evaluateBusBunching();
             recalculateAndRenderKPIs();
             timeSeriesLog.push({
-              minuto: simMin,
-              hora: `${hh}:${mm}`,
-              escenario: state.scenarioKey,
+              minuto: simMin, hora: `${hh}:${mm}`, escenario: state.scenarioKey,
               unidades: state.activeScenario === 1 ? 0 : state.units,
               cola_total_pax: latestCalculatedKPIs.totalQueue || 0,
               rezagados_pax: latestCalculatedKPIs.totalDenied || 0,
               abordados_acum: totalLiveBoarded,
-              kpi1_tiempo_min: latestCalculatedKPIs.k1,
-              kpi2_demanda_pax: latestCalculatedKPIs.k2,
-              kpi3_autos_evitados: latestCalculatedKPIs.k3,
-              kpi5_co2_kg: latestCalculatedKPIs.k5,
-              conflictos: latestCalculatedKPIs.conflicts,
-              regularidad_cv: cvStr
+              kpi1_tiempo_min: latestCalculatedKPIs.k1, kpi2_demanda_pax: latestCalculatedKPIs.k2,
+              kpi3_autos_evitados: latestCalculatedKPIs.k3, kpi5_co2_kg: latestCalculatedKPIs.k5,
+              conflictos: latestCalculatedKPIs.conflicts, regularidad_cv: cvStr
             });
           }
         }
-
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
 
-      // -----------------------------------------------------------------------
-      // 10. UI CONTROLS, LAYER TOGGLES, GAMA IMPORTER & CSV REPORT EXPORTER
-      // -----------------------------------------------------------------------
       function setupLayerToggle(btnId, stateKey, activeClasses) {
         const btn = document.getElementById(btnId);
         btn.addEventListener('click', () => {
           state[stateKey] = !state[stateKey];
           btn.className = state[stateKey]
-            ? `px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${activeClasses}`
-            : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/70 text-slate-400 border border-slate-700 transition cursor-pointer';
+            ? `px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer ${activeClasses}`
+            : 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#13161e] text-zinc-400 border border-[#232834] cursor-pointer';
 
           if (stateKey === 'showCampuses') {
             if (state.showCampuses) grpPolygons.addTo(map);
@@ -1777,10 +1435,10 @@
         });
       }
 
-      setupLayerToggle('layer-heatmap', 'showHeatmap', 'bg-rose-500/20 text-rose-200 border border-rose-500/50');
-      setupLayerToggle('layer-isochrones', 'showIsochrones', 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50');
-      setupLayerToggle('layer-campuses', 'showCampuses', 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/50');
-      setupLayerToggle('layer-promenade', 'showPromenade', 'bg-lime-500/20 text-lime-200 border border-lime-500/50');
+      setupLayerToggle('layer-heatmap', 'showHeatmap', 'bg-rose-500/15 text-rose-200 border border-rose-500/45');
+      setupLayerToggle('layer-isochrones', 'showIsochrones', 'bg-cyan-500/15 text-cyan-200 border border-cyan-500/45');
+      setupLayerToggle('layer-campuses', 'showCampuses', 'bg-indigo-500/15 text-indigo-200 border border-indigo-500/45');
+      setupLayerToggle('layer-promenade', 'showPromenade', 'bg-lime-500/15 text-lime-200 border border-lime-500/45');
 
       document.querySelectorAll('.scenario-btn').forEach(btn => {
         btn.addEventListener('click', () => setScenario(btn.getAttribute('data-scenario')));
@@ -1795,11 +1453,8 @@
 
       document.getElementById('slider-units').addEventListener('input', (e) => {
         state.units = parseInt(e.target.value, 10);
-        if (state.activeScenario === 1) {
-          state.activeScenario = 2;
-          state.scenarioKey = '2B';
-        }
-        document.getElementById('map-scenario-title').textContent = `ESCENARIO 2: CIRCUITO LEOBUS + ANDADOR (${state.units} UDS.)`;
+        if (state.activeScenario === 1) { state.activeScenario = 2; state.scenarioKey = '2B'; }
+        document.getElementById('map-scenario-title').textContent = `ESC. 2 · LEOBUS + ANDADOR (${state.units} UDS.)`;
         rebuildSpatialLayers();
         initAgents();
         recalculateAndRenderKPIs();
@@ -1820,22 +1475,21 @@
       const btnDiesel = document.getElementById('btn-prop-diesel');
       btnElec.addEventListener('click', () => {
         state.isElectric = true;
-        btnElec.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer';
-        btnDiesel.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
+        btnElec.className = 'py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer';
+        btnDiesel.className = 'py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 border border-transparent cursor-pointer';
         recalculateAndRenderKPIs();
       });
       btnDiesel.addEventListener('click', () => {
         state.isElectric = false;
-        btnDiesel.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer';
-        btnElec.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
+        btnDiesel.className = 'py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer';
+        btnElec.className = 'py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 border border-transparent cursor-pointer';
         recalculateAndRenderKPIs();
       });
 
       document.getElementById('btn-reset-params').addEventListener('click', () => {
         GAMA_PRESETS = JSON.parse(JSON.stringify(DEFAULT_GAMA_PRESETS));
         refreshScenarioCardSummaries();
-        document.getElementById('gama-source-badge').textContent = 'CALIBRADO GAMA (n=30) · IC 95%';
-        document.getElementById('gama-source-badge').className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30';
+        document.getElementById('gama-source-badge').textContent = 'GAMA · n=30';
         state.isElectric = true;
         state.demand = 4500;
         state.substitutionRate = 0.45;
@@ -1848,7 +1502,7 @@
       document.getElementById('btn-play-pause').addEventListener('click', () => {
         state.isPaused = !state.isPaused;
         document.getElementById('icon-play-pause').textContent = state.isPaused ? '▶' : '❚❚';
-        document.getElementById('text-play-pause').textContent = state.isPaused ? 'Reanudar' : 'Pausar';
+        document.getElementById('text-play-pause').textContent = state.isPaused ? 'Seguir' : 'Pausar';
       });
 
       document.getElementById('btn-restart-sim').addEventListener('click', () => {
@@ -1863,11 +1517,8 @@
 
       document.getElementById('btn-toggle-view').addEventListener('click', () => {
         state.is3D = !state.is3D;
-        const container = document.getElementById('map-perspective-container');
-        container.classList.toggle('iso-3d', state.is3D);
-        document.getElementById('text-toggle-view').textContent = state.is3D
-          ? 'Volver a Vista Cenital 2D'
-          : 'Cambiar a Perspectiva Isométrica 3D';
+        document.getElementById('map-perspective-container').classList.toggle('iso-3d', state.is3D);
+        document.getElementById('text-toggle-view').textContent = state.is3D ? 'Vista Cenital 2D' : 'Vista Isométrica 3D';
         setTimeout(() => map.invalidateSize(), 580);
       });
 
@@ -1875,30 +1526,24 @@
       document.getElementById('btn-open-findings').addEventListener('click', () => modalFindings.classList.remove('hidden'));
       document.getElementById('btn-close-findings').addEventListener('click', () => modalFindings.classList.add('hidden'));
 
-      // Robust CSV & JSON Importer (supports both multi-line CSV and single-line GAMA concatenated CSV)
       function parseGamaTextToRows(raw) {
         if (raw.startsWith('{') || raw.startsWith('[')) {
           const obj = JSON.parse(raw);
           return Array.isArray(obj) ? obj : (obj.scenarios || Object.values(obj));
         }
-
-        // Normalize single-line GAMA output where row codes (1, 2A, 2B) follow 'units' or previous unit number without newline
         let normalized = raw
           .replace(/units\s*(1|2A|2B)\s*,/gi, 'units\n$1,')
           .replace(/(\d)\s*(2A|2B|1)\s*,/gi, '$1\n$2,');
 
         const lines = normalized.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         if (lines.length < 2) return [];
-
         const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
-        const rows = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = lines[i].split(',').map(c => c.trim());
+        return lines.slice(1).map(line => {
+          const cols = line.split(',').map(c => c.trim());
           const row = {};
           headers.forEach((h, idx) => { row[h] = cols[idx]; });
-          rows.push(row);
-        }
-        return rows;
+          return row;
+        });
       }
 
       const fileInput = document.getElementById('input-gama-file');
@@ -1909,9 +1554,7 @@
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const raw = String(ev.target.result || '').trim();
-            const parsedRows = parseGamaTextToRows(raw);
-
+            const parsedRows = parseGamaTextToRows(String(ev.target.result || '').trim());
             let updatedCount = 0;
             parsedRows.forEach(r => {
               const key = String(r.scenario || r.escenario || r.id || '').toUpperCase();
@@ -1930,17 +1573,13 @@
                 updatedCount++;
               }
             });
-
             if (updatedCount > 0) {
               refreshScenarioCardSummaries();
-              document.getElementById('gama-source-badge').textContent = `GAMA ACTUALIZADO (${file.name.slice(0, 16)})`;
-              document.getElementById('gama-source-badge').className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-500/40';
+              document.getElementById('gama-source-badge').textContent = file.name.slice(0, 14);
               setScenario(state.scenarioKey);
-            } else {
-              alert('El archivo se leyó, pero asegúrate de incluir columnas: scenario (1, 2A, 2B), kpi1, kpi2, kpi3, kpi4, kpi5, conflicts.');
             }
           } catch (err) {
-            alert('Error al procesar el archivo de GAMA: ' + err.message);
+            alert('Error al leer archivo GAMA: ' + err.message);
           }
           fileInput.value = '';
         };
@@ -1948,36 +1587,26 @@
       });
 
       document.getElementById('btn-export-report').addEventListener('click', () => {
-        const lines = [];
-        lines.push('REPORTE EJECUTIVO DE MOVILIDAD - CIUDAD UDG (PROYECTO 1: CIRCUITO LEOBUS + ANDADOR PEATONAL)');
-        lines.push(`Fecha Exportacion,${new Date().toISOString()},Escenario Activo,${state.scenarioKey},Unidades,${state.activeScenario === 1 ? 0 : state.units},Demanda Pico,${state.demand},Sustitucion Auto,${Math.round(state.substitutionRate * 100)}%,Propulsion,${state.isElectric ? '100% Electrica' : 'Diesel/GNC VI'}`);
-        lines.push('');
-        lines.push('1. MATRIZ COMPARATIVA MULTI-ESCENARIO (CALIBRACION GAMA ABM)');
-        lines.push('Escenario,Descripcion,Unidades,KPI1_Tiempo_Puerta_Puerta_min,KPI1_SD,KPI2_Demanda_Leobus_pax,KPI2_SD,KPI3_Autos_Evitados,KPI4_Cobertura_5min_pct,KPI5_Balance_CO2e_kg,Conflictos_Viales,Conflictos_SD');
+        const lines = [
+          'REPORTE CIUDAD UDG - CIRCUITO LEOBUS',
+          `Fecha,${new Date().toISOString()},Escenario,${state.scenarioKey},Unidades,${state.activeScenario === 1 ? 0 : state.units},Demanda,${state.demand}`,
+          '',
+          'Escenario,Unidades,KPI1_min,KPI1_SD,KPI2_pax,KPI2_SD,KPI3_Autos,KPI4_pct,KPI5_CO2_kg,Conflictos,Conflictos_SD'
+        ];
         Object.entries(GAMA_PRESETS).forEach(([k, p]) => {
           const m = p.kpis;
-          lines.push(`${k},"${p.label}",${p.units},${m.kpi1},${m.kpi1_sd || 0},${m.kpi2},${m.kpi2_sd || 0},${m.kpi3},${m.kpi4},${m.kpi5},${m.conflicts},${m.conflicts_sd || 0}`);
+          lines.push(`${k},${p.units},${m.kpi1},${m.kpi1_sd || 0},${m.kpi2},${m.kpi2_sd || 0},${m.kpi3},${m.kpi4},${m.kpi5},${m.conflicts},${m.conflicts_sd || 0}`);
         });
-        lines.push('');
-        lines.push('2. ESTADO OPERATIVO ACTUAL POR NODO (P1 - P6)');
-        lines.push('Nodo_ID,Nombre,Perfil_OD,Esperando_Anden_pax,Espera_Media_min,Rezagados_Cupo35_pax,Abordados_Acum_pax,Descensos_Acum_pax');
-        STOPS.forEach(st => {
-          const q = stopQueues[st.id] || { waiting: 0, avgWaitMin: 0, denied: 0, boarded: 0, alighted: 0 };
-          const prof = OD_PROFILE[st.id] || { role: 'Mixto' };
-          lines.push(`${st.id},"${st.name}","${prof.role}",${q.waiting},${q.avgWaitMin},${q.denied},${q.boarded},${q.alighted}`);
-        });
-        lines.push('');
-        lines.push('3. SERIE TEMPORAL MINUTO A MINUTO (VENTANA PICO MATUTINA)');
-        lines.push('Minuto_Sim,Hora_Pico,Escenario,Unidades,Cola_Total_pax,Rezagados_pax,Abordados_Acum,KPI1_min,KPI2_pax,KPI3_Autos,KPI5_CO2_kg,Conflictos,Regularidad_CV');
-        timeSeriesLog.forEach(row => {
-          lines.push(`${row.minuto},${row.hora},${row.escenario},${row.unidades},${row.cola_total_pax},${row.rezagados_pax},${row.abordados_acum},${row.kpi1_tiempo_min},${row.kpi2_demanda_pax},${row.kpi3_autos_evitados},${row.kpi5_co2_kg},${row.conflictos},${row.regularidad_cv}`);
+        lines.push('', 'Minuto,Hora,Escenario,Unidades,Cola_pax,Rezagados_pax,Abordados,KPI1_min,KPI2_pax,KPI3_Autos,KPI5_CO2_kg,Conflictos,CV');
+        timeSeriesLog.forEach(r => {
+          lines.push(`${r.minuto},${r.hora},${r.escenario},${r.unidades},${r.cola_total_pax},${r.rezagados_pax},${r.abordados_acum},${r.kpi1_tiempo_min},${r.kpi2_demanda_pax},${r.kpi3_autos_evitados},${r.kpi5_co2_kg},${r.conflictos},${r.regularidad_cv}`);
         });
 
         const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `Evidencia_CityScope_UDG_Esc${state.scenarioKey}_${state.units}uds.csv`;
+        a.download = `CityScope_UDG_Esc${state.scenarioKey}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1987,17 +1616,10 @@
       async function snapRoutesToOSRM() {
         try {
           const busAnchors = [
-            [-103.389188, 20.728752],
-            [-103.381626, 20.733777],
-            [-103.376100, 20.733760],
-            [-103.374850, 20.740500],
-            [-103.380200, 20.742500],
-            [-103.381113, 20.738939],
-            [-103.381626, 20.733777],
-            [-103.389188, 20.728752]
+            [-103.389188, 20.728752], [-103.381626, 20.733777], [-103.376100, 20.733760], [-103.374850, 20.740500],
+            [-103.380200, 20.742500], [-103.381113, 20.738939], [-103.381626, 20.733777], [-103.389188, 20.728752]
           ];
-          const coordStr = busAnchors.map(c => `${c[0]},${c[1]}`).join(';');
-          const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`);
+          const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${busAnchors.map(c => `${c[0]},${c[1]}`).join(';')}?overview=full&geometries=geojson`);
           if (res.ok) {
             const data = await res.json();
             if (data.routes?.[0]?.geometry?.coordinates?.length > 1) {
@@ -2013,8 +1635,7 @@
       async function snapCarLoopsToOSRM() {
         for (let i = 0; i < CAR_LOOPS.length; i++) {
           try {
-            const coordStr = CAR_LOOPS[i].map(pt => `${pt[1]},${pt[0]}`).join(';');
-            const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`);
+            const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${CAR_LOOPS[i].map(pt => `${pt[1]},${pt[0]}`).join(';')}?overview=full&geometries=geojson`);
             if (res.ok) {
               const data = await res.json();
               if (data.routes?.[0]?.geometry?.coordinates?.length > 1) {
@@ -2030,8 +1651,7 @@
         for (const [a, b] of PED_EDGES) {
           try {
             const pA = PED_NODES[a], pB = PED_NODES[b];
-            const url = `https://router.project-osrm.org/route/v1/foot/${pA[1]},${pA[0]};${pB[1]},${pB[0]}?overview=full&geometries=geojson`;
-            const res = await fetch(url);
+            const res = await fetch(`https://router.project-osrm.org/route/v1/foot/${pA[1]},${pA[0]};${pB[1]},${pB[0]}?overview=full&geometries=geojson`);
             if (res.ok) {
               const data = await res.json();
               if (data.routes?.[0]?.geometry?.coordinates?.length > 1) {
@@ -2044,7 +1664,6 @@
         }
       }
 
-      // Boot default Scenario 2B with calibrated GAMA values
       refreshScenarioCardSummaries();
       setScenario('2B');
       snapRoutesToOSRM();
